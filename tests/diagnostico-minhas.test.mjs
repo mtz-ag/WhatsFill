@@ -753,6 +753,36 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('repasse comentado num dia novo vai a mensagem do momento (Armindo, Joao Guilherme, Lucia, 26/11)');
+{
+  const fa = await lib('fala-antiga.js');
+  const agora = new Date('2026-11-26T15:00:00Z');
+  const joao = [
+    { de: 'contato', texto: 'JÁ PASSOU DA HORA DE DERRUBAR ESSE DESGOVERNO. SE É TÃO QUERIDO POR QUE TANTO MEDO??', at: '2026-11-26T00:57:00Z' },
+    { de: 'contato', texto: 'https://www.facebook.com/share/abc', at: '2026-11-26T00:57:10Z' },
+    { de: 'contato', texto: 'ESSE É O CARA! DEPUTADO FEDERAL LUIZ PHILIPPE É UMA DAS PESSOAS MAIS INTELIGENTES DO PAÍS', at: '2026-11-26T12:53:10Z' },
+  ];
+  check(fa.repasseComentadoDeOutroDia(joao, '2026-11-23T20:32:00Z', agora) === true, 'links com comentario em maiusculas, nossa ultima de 23/11');
+  const lucia = [
+    { de: 'contato', tipo: 'AUDIO', transcrito: true, texto: 'Olha esse vídeo aí, meu capitão. É o mesmo roteiro? Que horror.', at: '2026-11-26T01:49:00Z' },
+    { de: 'contato', texto: 'https://www.facebook.com/share/r/18kf', at: '2026-11-26T16:09:00Z' },
+    { de: 'contato', tipo: 'AUDIO', transcrito: true, texto: 'Precisa dizer mais alguma coisa?', at: '2026-11-26T16:10:00Z' },
+  ];
+  check(fa.repasseComentadoDeOutroDia(lucia, '2026-11-24T12:00:00Z', agora) === true, 'pergunta retorica com vocativo sobre o video tambem');
+  const rogerio = [
+    { de: 'contato', texto: 'https://www.instagram.com/reel/abc', at: '2026-11-26T03:16:00Z' },
+    { de: 'contato', texto: 'Talvez vc pode fazer algo', at: '2026-11-26T03:19:00Z' },
+  ];
+  check(fa.repasseComentadoDeOutroDia(rogerio, '2026-11-24T19:13:00Z', agora) === false, '"vc pode fazer algo" e pedido');
+  const pergunta = [{ de: 'contato', texto: 'https://youtu.be/x', at: '2026-11-26T13:05:00Z' }, { de: 'contato', texto: 'O senhor viu isso? O que vai fazer?', at: '2026-11-26T13:06:00Z' }];
+  check(fa.repasseComentadoDeOutroDia(pergunta, '2026-11-24T19:13:00Z', agora) === false, 'pergunta em segunda pessoa segura o caso');
+  const base = { repasseComentadoDeOutroDia: true, podeMandarMomento: true };
+  check(sug.momentoSobreFalaAntiga(base, { id: 'x', tecla: '6' })?.tecla === '5', 'a decisao e a tecla 5');
+  check(sug.momentoSobreFalaAntiga({ ...base, saudeNaRajada: true }, { id: 'x', tecla: '6' }) === null, 'com doenca contada fica com a IA');
+  check(sug.momentoSobreFalaAntiga({ ...base, linkComOpiniao: { motivo: 'x' } }, { id: 'x', tecla: '6' }) === null, 'o link que pede opiniao tem resposta propria');
+  check(/repasseComentadoDeOutroDia: repasseComentadoDeOutroDia\(state\.entrantes, state\.nossaUltimaAt\)/.test(painel), 'o painel calcula o sinal');
+}
+
 grupo('verbo de pedir longe do dinheiro nao e pedido (o Armindo, 26/11)');
 {
   const longe = 'Quando não consegue rebater o fato, ataca a pessoa. A gente diz que o Lula e o PT orquestraram o mensalão e o petrolão, e ele responde outra coisa. A gente fala: o Lula gastou dinheiro do BNDES em obras para ditadores amigos.';

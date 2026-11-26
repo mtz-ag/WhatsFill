@@ -1576,7 +1576,11 @@ export function encerrouDepoisDeHoje(c, decisao) {
  * com ela e com você (o Rogerio Senna).
  */
 export function momentoSobreFalaAntiga(c, decisao) {
-  if (!c?.hojeSoGestoSobreFalaAntiga || !c.podeMandarMomento || c.respondidoHoje || c.ultimaEhNossa) return null;
+  // O repasse COMENTADO (26/11/2026) entra pela mesma porta, menos quando ela contou doença ou desabafou.
+  // E não passa por cima do link que pede a nossa opinião ("olhai isso", o Rogerio, 25/11): esse tem
+  // resposta própria, que ele aprovou.
+  const comentado = !!c?.repasseComentadoDeOutroDia && !c.saudeNaRajada && !c.desabafoPessoal && !c.linkComOpiniao;
+  if (!(c?.hojeSoGestoSobreFalaAntiga || comentado) || !c.podeMandarMomento || c.respondidoHoje || c.ultimaEhNossa) return null;
   if (decisao && !(decisao.tecla === '6' || decisao.ia)) return null;
   // A pergunta das falas antigas quem julga é o próprio sinal (`fala-antiga.antigaPedeResposta`):
   // `perguntaPendente` contava também a retórica sobre terceiros (a Fatima, 23/11/2026).

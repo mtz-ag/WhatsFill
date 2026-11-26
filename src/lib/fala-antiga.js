@@ -69,6 +69,39 @@ export function hojeSoGestoSobreFalaAntiga(entrantes, nossaUltimaAt, agora = new
 }
 
 /**
+ * **Repasse COMENTADO num dia novo** (26/11/2026: o Armindo, o João Guilherme e a Lucia). A nossa
+ * última era de outro dia e depois dela vieram links ou textos copiados com um comentário dela sobre
+ * eles — "o vídeo acima descreve perfeitamente...", "ESSE É O CARA!", "Precisa dizer mais alguma
+ * coisa?". Nenhum é gesto puro, então `hojeSoGestoSobreFalaAntiga` não pegava, e a IA respondia o
+ * comentário. Nos três ele escolheu a mensagem do momento.
+ *
+ * Exige ao menos um repasse e algo de hoje; o comentário não pode cobrar, pedir nem perguntar para
+ * NÓS (fora o trecho entre aspas, que é a fala citada de outra pessoa). Saúde e desabafo ficam com
+ * a IA — a guarda mora em `sugestao.momentoSobreFalaAntiga`.
+ */
+function comentarioSemPedido(m) {
+  const texto = String(m?.texto || '').replace(LINK_SOLTO, ' ').replace(/["“][^"”]*["”]/g, ' ');
+  if (COBRANCA_OU_PEDIDO.test(texto)) return false;
+  // "Talvez vc pode fazer algo" (o Rogerio, 25/11) é pedido, mesmo sem "?".
+  if (/\b(pode|poderia|podem|consegue|conseguem)\s+(fazer|ajudar|resolver|ver|olhar)\b/i.test(texto)) return false;
+  // Aqui só a SEGUNDA PESSOA segura: "meu capitão... é o mesmo roteiro?" (a Lucia) é retórica sobre o
+  // vídeo; a cobrança com o vocativo ("e aí capitão", "até quando") já é `COBRANCA_OU_PEDIDO`.
+  return !(texto.includes('?') && (!/\p{L}/u.test(texto) || PARA_NOS_PRONOME.test(texto)));
+}
+
+export function repasseComentadoDeOutroDia(entrantes, nossaUltimaAt, agora = new Date()) {
+  if (!nossaUltimaAt) return false;
+  const hoje = new Date(agora).toDateString();
+  const nossa = new Date(nossaUltimaAt);
+  if (Number.isNaN(nossa.getTime()) || nossa.toDateString() === hoje) return false;
+  const pendentes = desdeNossaUltima(entrantes, nossaUltimaAt).filter(m => !m?.sistema && !m?.geradaPeloAnuncio);
+  if (!pendentes.some(m => m?.at && new Date(m.at).toDateString() === hoje)) return false;
+  const temLink = (m) => /https?:\/\/|www\./i.test(String(m?.texto || ''));
+  if (!pendentes.some(m => ehMaterialRepassado(m) || temLink(m))) return false;
+  return pendentes.every(m => ehGestoOuRepasse(m) || soSaudacaoOuBencao(m?.texto) || comentarioSemPedido(m));
+}
+
+/**
  * **A fala antiga perguntou, cobrou ou pediu?** (21/11/2026, o Rogerio Senna: "E aí capitão",
  * "Até quando", "????" em mensagens SEPARADAS — `perguntaPendente` não viu pergunta, e ele recebeu
  * a mensagem do momento por cima de um pedido de socorro). Aqui a conta é sobre todas as falas
@@ -85,6 +118,8 @@ const LINK_SOLTO = /https?:\/\/\S+|www\.\S+/gi;
  * pessoa ou com o candidato, e a cobrança e o pedido de sempre (o Rogerio, 21/11).
  */
 const PARA_NOS = /(^|[^\p{L}])(voc[eê]s?|vcs?|o\s+senhor|a\s+senhora|tu|contigo|capit[aã]o|cap|deputad[oa]|martim|martin|dep)([^\p{L}]|$)/iu;
+
+const PARA_NOS_PRONOME = /(^|[^\p{L}])(voc[eê]s?|vcs?|o\s+senhor|a\s+senhora|tu|contigo)([^\p{L}]|$)/iu;
 
 function antigaPedeResposta(antigas) {
   const textos = antigas.map(m => String(m?.texto || '').replace(LINK_SOLTO, ' '));

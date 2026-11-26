@@ -1,4 +1,18 @@
-## 2026-11-26 - v3.372.0 - ESTADO DE AGORA - verbo de pedir longe do dinheiro nao e pedido
+## 2026-11-26 - v3.373.0 - ESTADO DE AGORA - repasse comentado num dia novo vai a mensagem do momento
+
+Rodada nas Minhas. Tres casos com a mesma escolha dele, a mensagem do momento: **o Armindo** (texto
+copiado sobre "nao discutir com esquerdistas" + link), **o Joao Guilherme** (links com comentarios em
+maiusculas; o rascunho ainda pedia o nome que ele deu em 23/11) e **a Lucia Moreira** (link + audio
+"Precisa dizer mais alguma coisa?"; o rascunho saiu "Acho que voce ja disse o que precisava"). Em
+todos a nossa ultima era de outro dia. A regra de 21/11 (`hojeSoGestoSobreFalaAntiga`) nao pegava:
+ela exige que hoje seja so gesto. Hoje `fala-antiga.repasseComentadoDeOutroDia` aceita o comentario
+sobre o repasse, desde que nao cobre, nao peca ("vc pode fazer algo") e nao pergunte em segunda
+pessoa (o trecho entre aspas e fala citada e nao conta); entra em `momentoSobreFalaAntiga`, menos com
+saude, desabafo ou link que pede a nossa opiniao. **Nota:** o Joao Guilherme ficou sem resposta (a aba
+recarregou antes); o Jose Clodis, ver a v3.372. Prova: 8 assercoes. **Nao conferido ao vivo.**
+Pendente: o push da 3.371 a 3.373.
+
+## 2026-11-26 - v3.372.0 - HISTORICO - verbo de pedir longe do dinheiro nao e pedido
 
 Rodada nas Minhas. **O Armindo** (nossa ultima em 18/11) repassou hoje um texto politico ("porque nao
 se deve discutir com esquerdistas... xadrez com pombo") e um link; o fluxo o pos em "pediu dinheiro" e a
