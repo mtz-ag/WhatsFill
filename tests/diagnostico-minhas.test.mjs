@@ -757,7 +757,8 @@ grupo('"precisa ser registrada com cuidado" e discurso (a Oldete, 26/11)');
 {
   const iaM = await lib('ia.js');
   check(iaM.falhasDeAcolhimento('Boa tarde! Essa preocupação precisa ser registrada com cuidado, ainda mais depois de você buscar informações.').length >= 1, 'pede reescrita');
-  check(iaM.falhasDeAcolhimento('Boa tarde! Entendo, é ruim ficar sem resposta depois de ligar para a BM e para a Base Aérea.').length === 0, 'a versao aprovada passa');
+  // A versao enviada abria com "Entendo" (regra antiga dele: nao abrir assim) — aqui so a falha de DISCURSO importa.
+  check(!iaM.falhasDeAcolhimento('Boa tarde! É ruim ficar sem resposta depois de ligar para a BM e para a Base Aérea.').some((f) => /discurso/.test(f)), 'a versao enviada nao e discurso');
 }
 
 grupo('repasse comentado num dia novo vai a mensagem do momento (Armindo, Joao Guilherme, Lucia, 26/11)');

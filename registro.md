@@ -6,7 +6,7 @@ preocupacao precisa ser registrada com cuidado" antes do formulario de demanda. 
 por ele: "Boa tarde! Entendo, e ruim ficar sem resposta depois de ligar para a BM e para a Base Aerea.
 Para o mandato pedir essa informacao, registre aqui: [formulario de demanda]". A conferencia de
 discurso so conhecia "tratado/debatido... com seriedade"; hoje inclui registrado, acompanhado,
-avaliado, investigado e "com atencao". Prova: 2 assercoes. **Nao conferido ao vivo.** Pendente: o
+avaliado, investigado e "com atencao". Prova: 2 assercoes. A versao enviada abria com "Entendo", contra a regra dele de nao abrir assim — erro meu na sugestao. **Nao conferido ao vivo.** Pendente: o
 push da 3.371 a 3.374.
 
 ## 2026-11-26 - v3.373.0 - HISTORICO - repasse comentado num dia novo vai a mensagem do momento
