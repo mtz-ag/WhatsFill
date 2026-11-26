@@ -11596,11 +11596,13 @@ export function createPanel({ mode = 'window', initialWidth = 380, onResize, onT
         // importar o quadro. **Só sem anúncio reconhecido esperando resposta:** se ela clicou num
         // anúncio cadastrado, o modelo DELE é o que ela pediu, e o recibo responde.
         cortesiaParaRascunho: cortesiaParaRascunho(state.entrantes, state.nossaUltimaAt),
-        // Cortesia de outro dia (25/11/2026, o José Clodis): nada dela hoje desde a nossa última.
+        // Cortesia de outro dia (25/11/2026, o José Clodis; 26/11, a Simone): a NOSSA última fala não
+        // é de hoje — virou o dia, vai a mensagem do momento (regra dele de 19/11). Antes olhava só se
+        // ela tinha escrito hoje, e o bom-dia novo da Simone ia para o rascunho de cortesia.
         cortesiaDeOutroDia: (() => {
           const pendentes = desdeNossaUltima(state.entrantes, state.nossaUltimaAt).filter((m) => m?.at);
-          const hoje = new Date().toDateString();
-          return pendentes.length > 0 && !pendentes.some((m) => new Date(m.at).toDateString() === hoje);
+          if (!pendentes.length || !state.nossaUltimaAt) return false;
+          return new Date(state.nossaUltimaAt).toDateString() !== new Date().toDateString();
         })(),
         // LINK + texto que puxa a nossa opinião (12/11/2026): agradece e diz que vai olhar, sem a IA.
         linkComOpiniao: linkComOpiniao(state.entrantes, state.nossaUltimaAt),

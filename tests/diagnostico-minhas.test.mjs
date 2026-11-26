@@ -748,6 +748,9 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
   check(sug.rascunhoDeCortesia({ ...base, cortesiaDeOutroDia: true, momentoJaEnviado: true }, d6)?.tecla === '3', 'com a do momento ja enviada, conclui');
   check(sug.rascunhoDeCortesia({ ...base, cortesiaDeOutroDia: false }, d6)?.ia === true, 'cortesia de hoje continua com o rascunho');
   check(/cortesiaDeOutroDia: \(\(\) => \{/.test(painel), 'o painel calcula o sinal');
+  // A Simone (26/11): ela escreveu HOJE, mas a nossa ultima era de ontem — tambem e outro dia.
+  check(/if \(!pendentes\.length \|\| !state\.nossaUltimaAt\) return false;\s*return new Date\(state\.nossaUltimaAt\)\.toDateString\(\) !== new Date\(\)\.toDateString\(\);/.test(painel),
+    'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
 grupo('base_dados com colunas escritas, nunca * (26/11: a plataforma fechou CPF e outras)');

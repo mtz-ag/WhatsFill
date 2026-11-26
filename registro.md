@@ -1,4 +1,15 @@
-## 2026-11-26 - v3.370.0 - ESTADO DE AGORA - base_dados com colunas escritas: a plataforma fechou CPF e outras
+## 2026-11-26 - v3.371.0 - ESTADO DE AGORA - o dia da cortesia e o da nossa ultima fala
+
+Rodada nas Minhas na 3.370 (o 403 da `base_dados` resolvido: Lilian, Deoclecio e Maria Julieta
+receberam a mensagem do momento). **A Simone** respondeu ontem a nossa com "Amem grata" e hoje as 11:16
+escreveu "Um bom dia baita abencoado e vamos na fe reconstruir o nosso RS". Foi para o rascunho de
+cortesia, a IA nao conseguiu escrever (a conferencia pedia "retribua a bencao") e a caixa ficou sem
+desfecho; ele escolheu a mensagem do momento. A v3.360 so via "outro dia" quando nada dela era de hoje.
+Hoje `cortesiaDeOutroDia` olha a NOSSA ultima fala: nao sendo de hoje, virou o dia e vai a mensagem do
+momento (regra dele de 19/11), com a guarda da saude da v3.362. Prova: 1 assercao em
+`diagnostico-minhas.test.mjs`. **Nao conferido ao vivo.** Pendente: o push da 3.371; a Lucia Moreira.
+
+## 2026-11-26 - v3.370.0 - HISTORICO - base_dados com colunas escritas: a plataforma fechou CPF e outras
 
 A rodada das Minhas parou no primeiro contato com "nao consegui carregar o contato". O rodape dizia
 "403 em GET /rest/v1/base_dados: permission denied for table base_dados". Medido coluna a coluna na
