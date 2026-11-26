@@ -321,7 +321,7 @@ export function estadoDaConversa(aberta, { dark = false, hasDialog = false, hasC
 export async function conversaComContato(conversaId) {
   if (!conversaId) return null;
   const linhas = await mob.buscar('conversas', {
-    select: '*,base_dados(*)',
+    select: '*,base_dados(' + mob.COLUNAS_DO_CONTATO + ')',
     filtros: { id: 'eq.' + conversaId },
     limite: 1,
   });

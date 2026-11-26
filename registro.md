@@ -1,4 +1,17 @@
-## 2026-11-25 - v3.369.0 - ESTADO DE AGORA - fila vazia no fim da rodada e "acabou", nao "confira o filtro"
+## 2026-11-26 - v3.370.0 - ESTADO DE AGORA - base_dados com colunas escritas: a plataforma fechou CPF e outras
+
+A rodada das Minhas parou no primeiro contato com "nao consegui carregar o contato". O rodape dizia
+"403 em GET /rest/v1/base_dados: permission denied for table base_dados". Medido coluna a coluna na
+pagina: a plataforma fechou cinco colunas sensiveis (cpf, data_nascimento, titulo_eleitor, renda,
+religiao), e todo `select=*` nessa tabela passou a voltar 403 — inclusive a juncao `base_dados(*)` da
+conversa e a linha devolvida pelo PATCH. Nenhuma delas e usada aqui. Hoje `mob.COLUNAS_DO_CONTATO`
+lista as 36 colunas liberadas, `mob.url` troca `*` por ela em `base_dados`, a juncao e o PATCH pedem a
+lista. Conferido ao vivo: as duas consultas voltam 200. Prova: 5 assercoes em `diagnostico-minhas.test.mjs`.
+Fica: o `checar-referencias` acusa `valorDeTexto() chama ouvir()` em `page-mob.js` tambem no HEAD
+anterior — falso positivo (`ouvir` e declarada dentro de `perguntarAoGancho`), nao investigado.
+Pendente: o push da 3.364 a 3.370; recarregar a extensao e dar F5; a Lucia Moreira (ver a v3.359).
+
+## 2026-11-25 - v3.369.0 - HISTORICO - fila vazia no fim da rodada e "acabou", nao "confira o filtro"
 
 A rodada das Minhas terminou com "6 enviado(s), 0 pulado(s), 12 concluido(s) sem enviar. A fila de
 "Meus" veio VAZIA — confira o filtro da fila na plataforma". A fila esvaziou porque a rodada atendeu

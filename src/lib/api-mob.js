@@ -687,7 +687,8 @@ async function gravarNaLinha(contatoId, campos, { conferir = null } = {}) {
   const tenant = mob.tenantAtivo();
   if (!tenant) throw new Error('gravar: sem tenant — recuso escrever sem saber de qual campanha e o contato');
 
-  const endereco = `${mob.REST}base_dados?id=eq.${encodeURIComponent(contatoId)}&tenant_id=eq.${encodeURIComponent(tenant)}`;
+  // `select` explicito: a linha devolvida tambem passa pelas colunas fechadas (26/11/2026).
+  const endereco = `${mob.REST}base_dados?id=eq.${encodeURIComponent(contatoId)}&tenant_id=eq.${encodeURIComponent(tenant)}&select=${encodeURIComponent(mob.COLUNAS_DO_CONTATO)}`;
   let r;
   try {
     r = await fetch(endereco, {

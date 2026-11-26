@@ -175,10 +175,26 @@ export function sessaoExpirada(sessao, agora = Date.now(), folgaSeg = 60) {
  *     string: um nome com `&` ou `#` dentro reescreveria a consulta. Nesta base o que entra em
  *     filtro e nome de eleitor e telefone.
  */
+/**
+ * **As colunas do contato vao ESCRITAS, nunca `*`** (26/11/2026). A plataforma fechou cinco colunas
+ * sensiveis de `base_dados` (CPF, data de nascimento, titulo de eleitor, renda e religiao): `select=*`
+ * passou a voltar **403 "permission denied for table base_dados"** e a rodada parava no primeiro
+ * contato com "nao consegui carregar o contato". Nenhuma delas e usada aqui. Medido coluna a coluna:
+ * todas estas voltam 200.
+ */
+export const COLUNAS_DO_CONTATO = [
+  'id', 'tenant_id', 'nome', 'name', 'telefone', 'phone', 'email', 'whatsapp', 'cidade', 'city',
+  'estado', 'state', 'bairro', 'endereco', 'address', 'cep', 'profissao', 'escolaridade', 'genero',
+  'sexo', 'como_ajudar', 'observacoes', 'notes', 'tags', 'origem', 'origem_detalhe', 'nao_perturbe',
+  'nao_perturbe_em', 'nao_perturbe_motivo', 'alinhamento', 'dono_user_id', 'status', 'instagram',
+  'facebook', 'created_at', 'updated_at',
+].join(',');
+
 export function url(tabela, { tenantId, select = '*', filtros = {}, ordem = '', limite = 0 } = {}) {
   const nome = TABELAS[tabela] || (Object.values(TABELAS).includes(tabela) ? tabela : '');
   if (!nome) throw new Error(`mob: tabela desconhecida (${tabela})`);
   if (!tenantId) throw new Error('mob: consulta sem tenant — recuso, para nao ler a base de outra campanha');
+  if (nome === 'base_dados' && select === '*') select = COLUNAS_DO_CONTATO;
 
   const partes = [`select=${encodeURIComponent(select)}`, `tenant_id=eq.${encodeURIComponent(tenantId)}`];
   for (const [campo, valor] of Object.entries(filtros)) {

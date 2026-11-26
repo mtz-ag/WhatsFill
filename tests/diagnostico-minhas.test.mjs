@@ -750,6 +750,20 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
   check(/cortesiaDeOutroDia: \(\(\) => \{/.test(painel), 'o painel calcula o sinal');
 }
 
+grupo('base_dados com colunas escritas, nunca * (26/11: a plataforma fechou CPF e outras)');
+{
+  const fs = await import('node:fs/promises');
+  const mobSrc = await fs.readFile(new URL('../src/lib/mob.js', import.meta.url), 'utf8');
+  const pageMobSrc = await fs.readFile(new URL('../src/lib/page-mob.js', import.meta.url), 'utf8');
+  const apiMobSrc = await fs.readFile(new URL('../src/lib/api-mob.js', import.meta.url), 'utf8');
+  const lista = (mobSrc.match(/export const COLUNAS_DO_CONTATO = \[([\s\S]*?)\]/) || [])[1] || '';
+  check(lista.length > 0, 'a lista de colunas do contato existe');
+  check(!/'(cpf|data_nascimento|titulo_eleitor|renda|religiao)'/.test(lista), 'nenhuma coluna fechada na lista');
+  check(/if \(nome === 'base_dados' && select === '\*'\) select = COLUNAS_DO_CONTATO;/.test(mobSrc), 'mob.url troca * pela lista em base_dados');
+  check(!/base_dados\(\*\)/.test(pageMobSrc), 'a juncao da conversa nao pede base_dados(*)');
+  check(/&select=\$\{encodeURIComponent\(mob\.COLUNAS_DO_CONTATO\)\}/.test(apiMobSrc), 'o PATCH devolve so as colunas da lista');
+}
+
 grupo('a fila vazia depois de atender gente e "acabou", nao "confira o filtro" (25/11)');
 {
   check(/atendidosNaRodada > 0 && \/veio VAZIA\/\.test\(/.test(painel), 'o veredito separa fila que acabou de fila que veio vazia');
