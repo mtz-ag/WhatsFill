@@ -753,6 +753,17 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('o mandato nao endossa suspeita sobre a eleicao (a Lucia, 26/11)');
+{
+  const iaM = await lib('ia.js');
+  check(iaM.falhasDeEleicaoSuspeita('Que Deus abençoe você também. Essa conta realmente precisa ser muito bem explicada, porque não fecha com a força demonstrada nas urnas.').length === 1, 'pede reescrita');
+  check(iaM.falhasDeEleicaoSuspeita('A eleição foi fraudada, todo mundo sabe.').length === 1, 'afirmar fraude tambem');
+  check(iaM.falhasDeEleicaoSuspeita('Amém! Obrigado por compartilhar.').length === 0, 'agradecer passa');
+  check(iaM.falhasDeEleicaoSuspeita('A conta de luz veio alta e precisa ser explicada pela concessionária.').length === 0, 'conta de luz nao e eleicao');
+  const cli = await (await import('node:fs/promises')).readFile(new URL('../src/lib/ia-cliente.js', import.meta.url), 'utf8');
+  check(/falhasDeEleicaoSuspeita\(texto\)/.test(cli), 'a conferencia de tom chama a falha');
+}
+
 grupo('fora da campanha nao se cita a lei eleitoral (o Cleomar, 26/11)');
 {
   const iaM = await lib('ia.js');

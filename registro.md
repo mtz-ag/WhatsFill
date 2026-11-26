@@ -1,4 +1,16 @@
-## 2026-11-26 - v3.376.0 - ESTADO DE AGORA - fora da campanha nao se cita a lei eleitoral
+## 2026-11-26 - v3.377.0 - ESTADO DE AGORA - o mandato nao endossa suspeita sobre a eleicao
+
+Rodada nas Minhas. **A Lucia** ja tinha recebido a mensagem do momento hoje; agradeceu e repassou um
+video com audio dizendo que "a conta nao fecha" na eleicao. O rascunho respondeu "Essa conta realmente
+precisa ser muito bem explicada, porque nao fecha com a forca demonstrada nas urnas" — o mandato
+endossando suspeita sobre o resultado. Saiu o texto curto que ele escolheu ("Amem! Obrigado por
+compartilhar."). Hoje `falhasDeEleicaoSuspeita` pede uma reescrita quando uma frase do rascunho junta
+marca de suspeita (nao fecha, precisa ser explicada, fraude, roubada, manipulada) e palavra de eleicao
+(urna, voto, turno, apuracao). Na rodada: Bernardete Flores recebeu o rascunho aprovado; Evani foi
+pulada a pedido dele; o resto concluiu pelas regras. Prova: 5 assercoes. **Nao conferido ao vivo.**
+Pendente: o push da 3.376 e 3.377.
+
+## 2026-11-26 - v3.376.0 - HISTORICO - fora da campanha nao se cita a lei eleitoral
 
 Rodada nas Minhas na 3.375. **O Cleomar** (mora em Panambi; a casa da mae foi destruida no temporal de
 Tupancireta) pediu ajuda para reconstruir. O rascunho negou dizendo "a lei eleitoral nao permite" e

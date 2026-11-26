@@ -3096,6 +3096,22 @@ export function falhasDeLeiEleitoral(texto, fase) {
 }
 
 /**
+ * **O mandato não endossa suspeita sobre o resultado da eleição** (a Lucia, 26/11/2026: ela repassou um
+ * vídeo dizendo que "a conta não fecha" e o rascunho respondeu "Essa conta realmente precisa ser muito
+ * bem explicada, porque não fecha com a força demonstrada nas urnas"). É a regra 15 (denúncia: não se
+ * entra no mérito) no caso mais caro. Pede UMA reescrita; agradecer o compartilhamento continua livre.
+ */
+export function falhasDeEleicaoSuspeita(texto) {
+  const t = semAcentoIA(String(texto || '')).toLowerCase();
+  const suspeita = /\b(nao fecha|precisa(m)?\s+ser\s+(muito\s+)?(bem\s+)?explicad|fraud\w*|roubad\w*|manipulad\w*)/;
+  const eleicao = /\b(eleica\w*|eleitoral|urnas?|votacao|apuracao|votos?|turno|resultado das urnas)\b/;
+  // Frase a frase: "a conta de luz precisa ser explicada" não tem palavra de eleição e passa.
+  return t.split(/[.!?\n]+/).some((f) => suspeita.test(f) && eleicao.test(f))
+    ? ['não endosse suspeita sobre o resultado da eleição ("a conta não fecha", "precisa ser explicada"): agradeça o compartilhamento sem entrar no mérito']
+    : [];
+}
+
+/**
  * **"Por segurança" a quem não pediu contato nenhum** (25/11/2026, a Vanda). Ela deu a cidade e
  * devolveu, por gentileza, *"E vc mora aonde?"*; o rascunho respondeu *"Por segurança, não informamos
  * a localização pessoal do Capitão Martim"* — a regra 8 (telefone pessoal) puxada pela proximidade.
