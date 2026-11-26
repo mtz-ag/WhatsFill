@@ -2152,10 +2152,19 @@ export function pedeAjudaFinanceira(entrantes, nossaUltimaAt) {
     }
   }
 
-  if (VERBO_DE_PEDIR.test(conversa)) {
+  /**
+   * **O verbo tem de estar PERTO do que se pede** (o Armindo, 26/11/2026): um texto político repassado
+   * tinha "quando não CONSEGUE rebater o fato" e, três frases depois, "o Lula gastou DINHEIRO do
+   * BNDES" — e virou pedido de dinheiro. A janela é a do pedido partido em duas mensagens curtas
+   * ("preciso de ajuda" / "pra comprar remédio"), não a de um texto inteiro.
+   */
+  const verbo = new RegExp(VERBO_DE_PEDIR.source, 'giu');
+  let v;
+  while ((v = verbo.exec(conversa))) {
+    const perto = conversa.slice(Math.max(0, v.index - 60), v.index + v[0].length + 120);
     // As duas listas que precisam do verbo: o que se compra, e as palavras genéricas de dinheiro.
     for (const padrao of [...NECESSIDADES, ...DINHEIRO_QUE_PRECISA_DO_VERBO]) {
-      const m = padrao.exec(conversa);
+      const m = new RegExp(padrao.source, padrao.flags.replace('g', '')).exec(perto);
       if (m) {
         return {
           motivo: `pediu ${m[0].trim()} — vale a resposta que nega com respeito`,

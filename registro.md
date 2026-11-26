@@ -1,4 +1,16 @@
-## 2026-11-26 - v3.371.0 - ESTADO DE AGORA - o dia da cortesia e o da nossa ultima fala
+## 2026-11-26 - v3.372.0 - ESTADO DE AGORA - verbo de pedir longe do dinheiro nao e pedido
+
+Rodada nas Minhas. **O Armindo** (nossa ultima em 18/11) repassou hoje um texto politico ("porque nao
+se deve discutir com esquerdistas... xadrez com pombo") e um link; o fluxo o pos em "pediu dinheiro" e a
+IA escreveu um rascunho que agradecia um apoio nao declarado. Ele escolheu a mensagem do momento.
+`pedeAjudaFinanceira` exigia o verbo de pedir e a palavra de dinheiro em QUALQUER lugar da rajada: o
+texto tinha "quando nao CONSEGUE rebater o fato" e, tres frases depois, "o Lula gastou DINHEIRO do
+BNDES". Hoje o objeto tem de estar perto do verbo (60 antes, 120 depois); o pedido partido em duas
+mensagens curtas continua sendo pedido. Na rodada, por erro meu de clique, **o Jose Clodis recebeu o
+pedido de nome e cidade** em vez da mensagem do momento; ele trata a mao. Prova: 3 assercoes em
+`diagnostico-minhas.test.mjs`. **Nao conferido ao vivo.** Pendente: o push da 3.371 e 3.372.
+
+## 2026-11-26 - v3.371.0 - HISTORICO - o dia da cortesia e o da nossa ultima fala
 
 Rodada nas Minhas na 3.370 (o 403 da `base_dados` resolvido: Lilian, Deoclecio e Maria Julieta
 receberam a mensagem do momento). **A Simone** respondeu ontem a nossa com "Amem grata" e hoje as 11:16

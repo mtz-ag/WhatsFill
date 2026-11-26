@@ -753,6 +753,17 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('verbo de pedir longe do dinheiro nao e pedido (o Armindo, 26/11)');
+{
+  const longe = 'Quando não consegue rebater o fato, ataca a pessoa. A gente diz que o Lula e o PT orquestraram o mensalão e o petrolão, e ele responde outra coisa. A gente fala: o Lula gastou dinheiro do BNDES em obras para ditadores amigos.';
+  check(cortesia.pedeAjudaFinanceira([{ de: 'contato', texto: longe, at: '2026-11-26T13:05:00Z' }], '2026-11-18T20:19:00Z') === null, 'texto politico com "consegue" e "dinheiro" longe nao e pedido');
+  check(!!cortesia.pedeAjudaFinanceira([
+    { de: 'contato', texto: 'Preciso de ajuda', at: '2026-11-26T13:05:00Z' },
+    { de: 'contato', texto: 'dinheiro pra pagar a luz', at: '2026-11-26T13:05:20Z' },
+  ], '2026-11-18T20:19:00Z'), 'o pedido partido em duas mensagens curtas continua pedido');
+  check(!!cortesia.pedeAjudaFinanceira([{ de: 'contato', texto: 'vc consegue me arrumar um dinheiro emprestado', at: '2026-11-26T13:05:00Z' }], '2026-11-18T20:19:00Z'), 'pedido direto continua pedido');
+}
+
 grupo('base_dados com colunas escritas, nunca * (26/11: a plataforma fechou CPF e outras)');
 {
   const fs = await import('node:fs/promises');
