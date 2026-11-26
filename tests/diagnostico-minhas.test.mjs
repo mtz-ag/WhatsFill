@@ -753,6 +753,13 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('"precisa ser registrada com cuidado" e discurso (a Oldete, 26/11)');
+{
+  const iaM = await lib('ia.js');
+  check(iaM.falhasDeAcolhimento('Boa tarde! Essa preocupação precisa ser registrada com cuidado, ainda mais depois de você buscar informações.').length >= 1, 'pede reescrita');
+  check(iaM.falhasDeAcolhimento('Boa tarde! Entendo, é ruim ficar sem resposta depois de ligar para a BM e para a Base Aérea.').length === 0, 'a versao aprovada passa');
+}
+
 grupo('repasse comentado num dia novo vai a mensagem do momento (Armindo, Joao Guilherme, Lucia, 26/11)');
 {
   const fa = await lib('fala-antiga.js');

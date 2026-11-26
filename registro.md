@@ -1,4 +1,15 @@
-## 2026-11-26 - v3.373.0 - ESTADO DE AGORA - repasse comentado num dia novo vai a mensagem do momento
+## 2026-11-26 - v3.374.0 - ESTADO DE AGORA - "precisa ser registrada com cuidado" e discurso
+
+Rodada nas Minhas. **A Oldete** pediu que o deputado investigue "o que esses avioes estao pulverizando
+sobre nos" (ligou para a BM e a Base Aerea de Canoas, sem resposta). O rascunho abriu com "Essa
+preocupacao precisa ser registrada com cuidado" antes do formulario de demanda. Saiu a minha, aprovada
+por ele: "Boa tarde! Entendo, e ruim ficar sem resposta depois de ligar para a BM e para a Base Aerea.
+Para o mandato pedir essa informacao, registre aqui: [formulario de demanda]". A conferencia de
+discurso so conhecia "tratado/debatido... com seriedade"; hoje inclui registrado, acompanhado,
+avaliado, investigado e "com atencao". Prova: 2 assercoes. **Nao conferido ao vivo.** Pendente: o
+push da 3.371 a 3.374.
+
+## 2026-11-26 - v3.373.0 - HISTORICO - repasse comentado num dia novo vai a mensagem do momento
 
 Rodada nas Minhas. Tres casos com a mesma escolha dele, a mensagem do momento: **o Armindo** (texto
 copiado sobre "nao discutir com esquerdistas" + link), **o Joao Guilherme** (links com comentarios em
