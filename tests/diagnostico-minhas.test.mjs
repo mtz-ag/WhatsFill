@@ -753,6 +753,17 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('fora da campanha nao se cita a lei eleitoral (o Cleomar, 26/11)');
+{
+  const iaM = await lib('ia.js');
+  const rasc = 'Sinto muito. Infelizmente, a lei eleitoral não permite que um mandato doe dinheiro ou bens para reconstruir casas.';
+  check(iaM.falhasDeLeiEleitoral(rasc, 'normal').length === 1, 'no modo normal pede reescrita');
+  check(iaM.falhasDeLeiEleitoral(rasc, 'campanha').length === 0, 'em campanha continua valendo');
+  check(iaM.falhasDeLeiEleitoral('Não temos como ajudar com recursos diretamente.', 'normal').length === 0, 'sem a lei eleitoral passa');
+  const cli = await (await import('node:fs/promises')).readFile(new URL('../src/lib/ia-cliente.js', import.meta.url), 'utf8');
+  check(/falhasDeLeiEleitoral\(texto, fase\)/.test(cli), 'a conferencia de tom chama a falha');
+}
+
 grupo('"Mei nome e" com erro de digitacao conta como nome dado (o Joao Guilherme, 26/11)');
 {
   const iaM = await lib('ia.js');

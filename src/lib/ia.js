@@ -3083,6 +3083,19 @@ export function falhasDeParabensGenerico(texto, mensagens = []) {
 }
 
 /**
+ * **Fora da campanha, não se cita a LEI ELEITORAL** (o Cleomar, 26/11/2026: pediu ajuda para
+ * reconstruir a casa da mãe e o rascunho abriu a negativa com "a lei eleitoral não permite"). O prompt
+ * do modo normal já manda dizer "a lei não permite que um mandato faça doações", mas a seção 9 do
+ * padrão dele ainda fala em lei eleitoral e o modelo puxa de lá. Pede UMA reescrita.
+ */
+export function falhasDeLeiEleitoral(texto, fase) {
+  if (emCampanha(fase)) return [];
+  return /\blei\s+eleitoral\b/i.test(semAcentoIA(String(texto || '')))
+    ? ['a eleição acabou: não cite a "lei eleitoral" — diga que a lei não permite que um mandato faça doações']
+    : [];
+}
+
+/**
  * **"Por segurança" a quem não pediu contato nenhum** (25/11/2026, a Vanda). Ela deu a cidade e
  * devolveu, por gentileza, *"E vc mora aonde?"*; o rascunho respondeu *"Por segurança, não informamos
  * a localização pessoal do Capitão Martim"* — a regra 8 (telefone pessoal) puxada pela proximidade.

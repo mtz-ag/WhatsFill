@@ -1,4 +1,15 @@
-## 2026-11-26 - v3.375.0 - ESTADO DE AGORA - "Mei nome e" conta como nome dado
+## 2026-11-26 - v3.376.0 - ESTADO DE AGORA - fora da campanha nao se cita a lei eleitoral
+
+Rodada nas Minhas na 3.375. **O Cleomar** (mora em Panambi; a casa da mae foi destruida no temporal de
+Tupancireta) pediu ajuda para reconstruir. O rascunho negou dizendo "a lei eleitoral nao permite" e
+mandou procurar a prefeitura de Panambi. Saiu a minha, aprovada por ele: negativa sem lei eleitoral e o
+caminho do cadastro da familia atingida na Defesa Civil de Tupancireta. O prompt do modo normal ja
+mandava dizer "a lei nao permite que um mandato faca doacoes", mas a secao 9 do padrao dele fala em lei
+eleitoral; hoje `falhasDeLeiEleitoral` pede uma reescrita fora da campanha. **A cidade errada nao tem
+trava:** o prompt ja diz "o municipio onde fica a casa", e o modelo usou a do cadastro. Prova: 4
+assercoes. **Nao conferido ao vivo.** Pendente: o push da 3.376.
+
+## 2026-11-26 - v3.375.0 - HISTORICO - "Mei nome e" conta como nome dado
 
 Rodada nas Minhas. **O Joao G.** (cadastro com o telefone no lugar do nome) recebeu a mensagem do momento,
 escolha dele. O rascunho pedia o nome pela segunda vez: em 23/11 ele escreveu "Mei nome e <nome
