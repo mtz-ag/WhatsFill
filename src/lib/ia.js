@@ -2591,7 +2591,9 @@ export function nomeApresentado(mensagens = []) {
   return mensagens.some((m) => {
     if (m.de === 'nos' || m.sistema || m.anuncio) return false;
     const t = String(m.texto || '').trim();
-    const match = /^(?:eu sou|sou|me chamo|meu nome [ée])\s+([\p{L}][\p{L}'’-]*(?:\s+[\p{L}][\p{L}'’-]*){1,4})[.!]?$/iu.exec(t);
+    // "Mei nome é  <nome completo>" (26/11/2026): o erro de digitação no "meu" fazia o
+    // rascunho pedir de novo o nome que ele deu três dias antes.
+    const match = /^(?:eu sou|sou|me chamo|me[uio]\s+nome\s+[ée])\s+([\p{L}][\p{L}'’-]*(?:\s+[\p{L}][\p{L}'’-]*){1,4})[.!]?$/iu.exec(t);
     if (!match) return false;
     const partes = match[1].split(/\s+/);
     return !/^(?:de|do|da|o|a|um|uma|presidente|diretor|professor|policial|morador|empresario|empresário)\b/i.test(match[1]) &&

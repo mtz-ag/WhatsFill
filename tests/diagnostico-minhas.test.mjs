@@ -753,6 +753,15 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('"Mei nome e" com erro de digitacao conta como nome dado (o Joao Guilherme, 26/11)');
+{
+  const iaM = await lib('ia.js');
+  check(iaM.nomeApresentado([{ de: 'contato', texto: 'Mei nome é  Fulano Ficticio da Silva' }]) === true, '"Mei nome e" reconhecido');
+  check(iaM.nomeApresentado([{ de: 'contato', texto: 'Meu nome é Fulano Ficticio da Silva' }]) === true, '"Meu nome e" continua');
+  const pedido = iaM.pedidoDeCadastroDoRascunho([{ de: 'contato', texto: 'Mei nome é  Fulano Ficticio da Silva' }], { Nome: '5551900000000' });
+  check(!/\bnome\b/i.test(pedido), 'o rascunho nao pede o nome de novo (veio: ' + pedido + ')');
+}
+
 grupo('"precisa ser registrada com cuidado" e discurso (a Oldete, 26/11)');
 {
   const iaM = await lib('ia.js');

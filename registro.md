@@ -1,4 +1,13 @@
-## 2026-11-26 - v3.374.0 - ESTADO DE AGORA - "precisa ser registrada com cuidado" e discurso
+## 2026-11-26 - v3.375.0 - ESTADO DE AGORA - "Mei nome e" conta como nome dado
+
+Rodada nas Minhas. **O Joao G.** (cadastro com o telefone no lugar do nome) recebeu a mensagem do momento,
+escolha dele. O rascunho pedia o nome pela segunda vez: em 23/11 ele escreveu "Mei nome e <nome
+completo>", e `ia.nomeApresentado` so reconhecia "meu nome e". Hoje aceita "mei/meo" e espacos
+sobrando. Prova: 3 assercoes (sem o conserto, caem 2). **Dado real fora do repositorio:** o teste e uma
+entrada antiga deste registro tinham o telefone dele; trocados por dado ficticio (o historico do git
+ainda guarda o da 3.358). **Nao conferido ao vivo.** Pendente: o push da 3.371 a 3.375.
+
+## 2026-11-26 - v3.374.0 - HISTORICO - "precisa ser registrada com cuidado" e discurso
 
 Rodada nas Minhas. **A Oldete** pediu que o deputado investigue "o que esses avioes estao pulverizando
 sobre nos" (ligou para a BM e a Base Aerea de Canoas, sem resposta). O rascunho abriu com "Essa
@@ -199,7 +208,7 @@ a transcricao do video levou o caso para a IA ("Obrigado por enviar. 🙏") e el
 a regra dele de 16/10 (so repasse conclui). Hoje `encerrouAConversa` encerra quando tudo o que chegou
 depois da nossa de hoje e repasse. **O Rogerio** (ele responde a mao) tinha um rascunho de discurso
 ("Esse ponto merece atencao no debate sobre seguranca publica"), que agora pede reescrita. Na rodada:
-o contato 555491359445 recebeu o rascunho que agradece a musica e pede o nome; Nadia, Silda,
+o contato sem nome no cadastro recebeu o rascunho que agradece a musica e pede o nome; Nadia, Silda,
 peixotojussara e Sergio concluidos sem envio. Prova: 3 assercoes em `diagnostico-minhas.test.mjs`.
 **Nao conferido ao vivo.** Pendente: o push das versoes 3.335 a 3.357; recarregar a extensao.
 
