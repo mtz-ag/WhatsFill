@@ -753,6 +753,17 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('repasse de ontem depois da nossa de ontem, e hoje nada: tambem e dia novo (a Dirce, 27/11)');
+{
+  const fa = await lib('fala-antiga.js');
+  const dirce = [
+    { de: 'contato', texto: 'O que acontece quando nós desconectamos de Deus', at: '2026-11-27T02:55:00Z' },
+    { de: 'contato', tipo: 'VIDEO', transcrito: true, texto: 'Por que quando Deus quis criar os peixes, ele falou com o mar?', at: '2026-11-27T02:55:10Z' },
+  ];
+  check(fa.repasseComentadoDeOutroDia(dirce, '2026-11-26T17:29:00Z', new Date('2026-11-27T15:00:00Z')) === true, 'video com legenda depois da nossa de ontem leva a mensagem do momento');
+  check(fa.repasseComentadoDeOutroDia(dirce, '2026-11-27T12:00:00Z', new Date('2026-11-27T15:00:00Z')) === false, 'com a nossa de hoje, nao');
+}
+
 grupo('a fala de dentro do video nao e pedido de dinheiro dela (o Joao G., 27/11)');
 {
   const fala = 'Precisamos de dinheiro para continuar a pesquisa, disse o cientista na entrevista.';

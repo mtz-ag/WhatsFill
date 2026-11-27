@@ -1,4 +1,12 @@
-## 2026-11-27 - v3.379.0 - ESTADO DE AGORA - a fala de dentro do video nao e pedido de dinheiro dela
+## 2026-11-27 - v3.380.0 - ESTADO DE AGORA - repasse de ontem, depois da nossa de ontem, tambem e dia novo
+
+Rodada nas Minhas (mais de 55 mensagens do momento enviadas pelas regras). **A Dirce** repassou ontem as
+23:55, depois da nossa de ontem a tarde, um video religioso com legenda; hoje nada. Foi para a IA, que
+escreveu uma reflexao; ele escolheu a mensagem do momento. `repasseComentadoDeOutroDia` exigia algo
+de HOJE; o que vale e a nossa ultima ser de outro dia. Hoje basta haver pendentes. Prova: 2
+assercoes. **Nao conferido ao vivo.** Pendente: o push da 3.379 e 3.380.
+
+## 2026-11-27 - v3.379.0 - HISTORICO - a fala de dentro do video nao e pedido de dinheiro dela
 
 Rodada nas Minhas na 3.378 (Amarildo, Marileide, Carmem, Rudi, Darci, Andre, Sophia, Paulo Cesar,
 Iracema, Vilmar e Rogerio Castilho com a mensagem do momento; Darci e Andre conferidos: repasse

@@ -95,7 +95,9 @@ export function repasseComentadoDeOutroDia(entrantes, nossaUltimaAt, agora = new
   const nossa = new Date(nossaUltimaAt);
   if (Number.isNaN(nossa.getTime()) || nossa.toDateString() === hoje) return false;
   const pendentes = desdeNossaUltima(entrantes, nossaUltimaAt).filter(m => !m?.sistema && !m?.geradaPeloAnuncio);
-  if (!pendentes.some(m => m?.at && new Date(m.at).toDateString() === hoje)) return false;
+  // Não exige nada de HOJE (a Dirce, 27/11/2026: repassou um vídeo ontem às 23:55, depois da nossa
+  // de ontem, e hoje não escreveu): o que vale é a nossa última ser de outro dia.
+  if (!pendentes.length) return false;
   const temLink = (m) => /https?:\/\/|www\./i.test(String(m?.texto || ''));
   if (!pendentes.some(m => ehMaterialRepassado(m) || temLink(m))) return false;
   return pendentes.every(m => ehGestoOuRepasse(m) || soSaudacaoOuBencao(m?.texto) || comentarioSemPedido(m));
