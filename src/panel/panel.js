@@ -11086,11 +11086,20 @@ export function createPanel({ mode = 'window', initialWidth = 380, onResize, onT
       const escreveuDepoisDoPedido = (respostasApos(state.entrantes, state.nossas, templatesLib.ehPedidoDeDados) || [])
         .some((m) => String(m?.texto || '').trim() && !m?.sistema && !ehSoReacao(m));
 
+      /**
+       * **O CADASTRO também responde** (a Isabel, 27/11/2026: nome e Pelotas gravados, sem etiqueta de
+       * cidade, e ela só manda links — recebeu o pedido colado na mensagem do momento pela terceira
+       * vez). A conta olhava só o parser e a etiqueta; o cadastro tem a cidade reconhecida e um nome
+       * que serve (`iaLib.nomeDoCadastroServe`, a mesma régua do rascunho).
+       */
+      const cidadeConhecida = temEtiquetaDeCidade || state.grafiaDaCidade?.confianca === 'exata' ||
+        !!(state.cidadeInformada?.value && state.cidadeInformada.confidence !== 'nao-reconhecida');
+      const nomeConhecido = !!state.nomeInformado || iaLib.nomeDoCadastroServe(state.contact?.name || '');
       const faltaCadastro =
         jaPediramDados &&
         !temEtiquetaDeCidade &&
         !escreveuDepoisDoPedido &&
-        !(state.nomeInformado && state.cidadeInformada?.value && state.cidadeInformada.confidence !== 'nao-reconhecida');
+        !(cidadeConhecida && nomeConhecido);
       const pedidoJunto = String(state.auto.cfg.pedidoJuntoDoMomento || '').trim();
       /**
        * **O texto do momento pode JÁ TER o pedido dentro** — print do Luiz Cavalheiro (08/09/2026),

@@ -753,6 +753,15 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('o pedido junto do momento olha o cadastro (a Isabel, 27/11)');
+{
+  const iaM = await lib('ia.js');
+  check(/const cidadeConhecida = temEtiquetaDeCidade \|\| state\.grafiaDaCidade\?\.confianca === 'exata'/.test(painel), 'a cidade do cadastro conta');
+  check(/const nomeConhecido = !!state\.nomeInformado \|\| iaLib\.nomeDoCadastroServe\(state\.contact\?\.name \|\| ''\)/.test(painel), 'o nome do cadastro conta');
+  check(/!\(cidadeConhecida && nomeConhecido\);/.test(painel), 'com os dois conhecidos, o pedido nao vai');
+  check(iaM.nomeDoCadastroServe('Fulana de Tal') === true && iaM.nomeDoCadastroServe('5551900000000') === false, 'nome de gente serve, telefone nao');
+}
+
 grupo('o mandato nao endossa suspeita sobre a eleicao (a Lucia, 26/11)');
 {
   const iaM = await lib('ia.js');

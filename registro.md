@@ -1,4 +1,14 @@
-## 2026-11-26 - v3.377.0 - ESTADO DE AGORA - o mandato nao endossa suspeita sobre a eleicao
+## 2026-11-27 - v3.378.0 - ESTADO DE AGORA - o pedido junto do momento olha o cadastro
+
+Print dele: **a Isabel** (nome e cidade Pelotas gravados no cadastro, sem etiqueta de cidade, so manda
+links) recebeu a mensagem do momento com o pedido colado no fim ("notei que ainda nao tenho o seu nome
+... nem sei de onde voce e") — pela terceira vez; ele apagou. A conta `faltaCadastro` olhava so o que o
+parser achou na conversa e a etiqueta de cidade. Hoje a cidade reconhecida no campo do cadastro e um
+nome que serve (`iaLib.nomeDoCadastroServe`, a mesma regua do rascunho) tambem contam: com os dois
+conhecidos, o pedido nao vai. Prova: 4 assercoes. **Nao conferido ao vivo.** Pendente: o push da
+3.376 a 3.378.
+
+## 2026-11-26 - v3.377.0 - HISTORICO - o mandato nao endossa suspeita sobre a eleicao
 
 Rodada nas Minhas. **A Lucia** ja tinha recebido a mensagem do momento hoje; agradeceu e repassou um
 video com audio dizendo que "a conta nao fecha" na eleicao. O rascunho respondeu "Essa conta realmente
