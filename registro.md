@@ -1,4 +1,14 @@
-## 2026-11-27 - v3.380.0 - ESTADO DE AGORA - repasse de ontem, depois da nossa de ontem, tambem e dia novo
+## 2026-11-27 - v3.381.0 - ESTADO DE AGORA - so o tamanho estourado: corta em tres frases
+
+Rodada nas Minhas. **A Ledy** (aposentada) perguntou se vai sair bonificacao de Natal; a IA nao
+entregou rascunho porque a reescrita continuou passando de tres frases (conferencia do tom publico/
+cortesia), e o rascunho saiu vazio. Saiu a minha, aprovada por ele: o beneficio do INSS e decidido pelo
+Governo Federal e pelo Congresso, sem prometer bonificacao. Hoje, quando a unica falha que sobra depois
+da reescrita e "maximo de 3 frases", o texto e cortado nas tres primeiras frases de conteudo
+(`tom-cortesia.primeirasFrases`) em vez de descartado. Prova: 3 assercoes. **Nao conferido ao vivo.**
+Pendente: o push da 3.379 a 3.381.
+
+## 2026-11-27 - v3.380.0 - HISTORICO - repasse de ontem, depois da nossa de ontem, tambem e dia novo
 
 Rodada nas Minhas (mais de 55 mensagens do momento enviadas pelas regras). **A Dirce** repassou ontem as
 23:55, depois da nossa de ontem a tarde, um video religioso com legenda; hoje nada. Foi para a IA, que

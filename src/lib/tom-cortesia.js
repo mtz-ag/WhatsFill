@@ -18,6 +18,22 @@ export function contarFrases(texto) {
     .length;
 }
 
+/**
+ * **Corta nas N primeiras frases de conteúdo** (a Ledy, 27/11/2026: a reescrita continuou passando de
+ * três frases e o rascunho saiu VAZIO). Saudação curta não conta, como em `contarFrases`. Mecânico:
+ * só tira o fim, nunca reescreve.
+ */
+export function primeirasFrases(texto, n = 3) {
+  const partes = String(texto || '').match(/[^.!?]+(?:[.!?]+|$)/g) || [];
+  let out = '';
+  for (const p of partes) {
+    const tentativa = out + p;
+    if (contarFrases(tentativa) > n) break;
+    out = tentativa;
+  }
+  return out.trim();
+}
+
 export function contextoCortesia(mensagens = []) {
   let inicio = 0;
   mensagens.forEach((m, i) => { if (m?.de === 'nos') inicio = i + 1; });

@@ -753,6 +753,17 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('so o tamanho estourado: corta em tres frases em vez de sair vazio (a Ledy, 27/11)');
+{
+  const tc = await lib('tom-cortesia.js');
+  const longo = 'Bom dia! O fim de ano pesa mesmo para quem é aposentado. Benefício do INSS é decidido pelo Governo Federal. Não tenho como prometer uma bonificação agora. Sigo defendendo os aposentados aqui no Estado.';
+  const curto = tc.primeirasFrases(longo, 3);
+  check(tc.contarFrases(curto) === 3, 'ficou com tres frases de conteudo (veio: ' + curto + ')');
+  check(curto.startsWith('Bom dia!') && !/Sigo defendendo/.test(curto), 'corta o fim e mantem o comeco');
+  const cli = await (await import('node:fs/promises')).readFile(new URL('../src/lib/ia-cliente.js', import.meta.url), 'utf8');
+  check(/restantes\.every\(\(f\) => f === 'máximo de 3 frases'\)/.test(cli), 'a reescrita corta quando so o tamanho falha');
+}
+
 grupo('repasse de ontem depois da nossa de ontem, e hoje nada: tambem e dia novo (a Dirce, 27/11)');
 {
   const fa = await lib('fala-antiga.js');

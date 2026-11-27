@@ -70,7 +70,7 @@ import {
 
 import { desabafoPessoal } from './cortesia.js';
 import { contextoPublico, TOM_PUBLICO, falhasTomPublico } from './tom-publico.js';
-import { contextoCortesia, TOM_CORTESIA, falhasTomCortesia } from './tom-cortesia.js';
+import { contextoCortesia, TOM_CORTESIA, falhasTomCortesia, primeirasFrases } from './tom-cortesia.js';
 import { repasseParaIA, contextoDeAutoria, falhasDeAutoria } from './repasse-ia.js';
 import { contextoAnexo, TOM_ANEXO, falhasTomAnexo } from './tom-anexo.js';
 import { contextoPostEncaminhado, TOM_POST_POLITICO, falhasTomPost } from './post-encaminhado.js';
@@ -381,7 +381,16 @@ export async function rascunhar({ templates, regras, gabinete, mensagens, campos
           .map((chave) => [chave, (primeira.custo?.[chave] || 0) + (r?.custo?.[chave] || 0)]))
         : null;
       r = { ...r, custo, custoUsd: (primeira.custoUsd || 0) + (r?.custoUsd || 0) };
-      const restantes = r.ok ? conferirTom(r) : [r.motivo || 'a reescrita não respondeu'];
+      let restantes = r.ok ? conferirTom(r) : [r.motivo || 'a reescrita não respondeu'];
+      // Só sobrou o TAMANHO (a Ledy, 27/11/2026): corta nas três primeiras frases em vez de descartar.
+      if (restantes.length && restantes.every((f) => f === 'máximo de 3 frases')) {
+        let d = r.decisao;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch { d = null; } }
+        if (d && typeof d === 'object' && typeof d.texto === 'string') {
+          const cortado = { ...r, decisao: { ...d, texto: primeirasFrases(d.texto, 3) } };
+          if (cortado.decisao.texto && !conferirTom(cortado).length) { r = cortado; restantes = []; }
+        }
+      }
       if (restantes.length) return { texto: '', avisos: restantes, precisaDeRevisao: true, confianca: 0, custo: r.custo, custoUsd: r.custoUsd, gastoMes: r.gastoMes, lidoPelaIA };
     }
     // `validarRascunho` e não `revisarRascunho`: o rascunho passou a vir com esquema (texto +
