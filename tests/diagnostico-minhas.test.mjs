@@ -753,6 +753,15 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('a fala de dentro do video nao e pedido de dinheiro dela (o Joao G., 27/11)');
+{
+  const fala = 'Precisamos de dinheiro para continuar a pesquisa, disse o cientista na entrevista.';
+  check(cortesia.pedeAjudaFinanceira([{ de: 'contato', tipo: 'VIDEO', transcrito: true, texto: fala, at: '2026-11-27T12:30:00Z' }], '2026-11-26T17:01:00Z') === null, 'transcricao de video nao conta');
+  check(cortesia.pedeAjudaFinanceira([{ de: 'contato', tipo: 'AUDIO', transcrito: true, encaminhado: true, texto: fala, at: '2026-11-27T12:30:00Z' }], '2026-11-26T17:01:00Z') === null, 'audio encaminhado nao conta');
+  check(!!cortesia.pedeAjudaFinanceira([{ de: 'contato', tipo: 'TEXT', texto: 'Preciso de dinheiro pra pagar a luz', at: '2026-11-27T12:30:00Z' }], '2026-11-26T17:01:00Z'), 'o que ela escreve continua contando');
+  check(!!cortesia.pedeAjudaFinanceira([{ de: 'contato', tipo: 'AUDIO', transcrito: true, texto: 'Preciso de dinheiro pra pagar a luz', at: '2026-11-27T12:30:00Z' }], '2026-11-26T17:01:00Z'), 'o audio dela continua contando');
+}
+
 grupo('o pedido junto do momento olha o cadastro (a Isabel, 27/11)');
 {
   const iaM = await lib('ia.js');

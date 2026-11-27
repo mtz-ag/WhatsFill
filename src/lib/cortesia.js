@@ -2073,7 +2073,12 @@ export function pedeAjudaFinanceira(entrantes, nossaUltimaAt) {
   const rajada = rajadaFinal(entrantes, nossaUltimaAt);
   if (!rajada.length) return null;
 
-  const textos = rajada.map((m) => String(m?.texto || '').trim()).filter(Boolean);
+  // A fala de dentro de um VÍDEO ou de um áudio encaminhado é de outra pessoa (o João G., 27/11/2026:
+  // a transcrição de um vídeo sobre manipulação do clima virou pedido de dinheiro e tirou da frente a
+  // mensagem do momento). O pedido é o que ELA escreve ou fala.
+  const textos = rajada
+    .filter((m) => String(m?.tipo || 'TEXT').toUpperCase() !== 'VIDEO' && !m?.encaminhado)
+    .map((m) => String(m?.texto || '').trim()).filter(Boolean);
   if (!textos.length) return null;
 
   // A rajada inteira, porque o pedido vem partido: a chave numa mensagem e o valor na seguinte.

@@ -1,4 +1,14 @@
-## 2026-11-27 - v3.378.0 - ESTADO DE AGORA - o pedido junto do momento olha o cadastro
+## 2026-11-27 - v3.379.0 - ESTADO DE AGORA - a fala de dentro do video nao e pedido de dinheiro dela
+
+Rodada nas Minhas na 3.378 (Amarildo, Marileide, Carmem, Rudi, Darci, Andre, Sophia, Paulo Cesar,
+Iracema, Vilmar e Rogerio Castilho com a mensagem do momento; Darci e Andre conferidos: repasse
+comentado num dia novo, como ele escolheu ontem). **O Joao G.** repassou hoje um video sobre
+"manipulacao do clima"; a transcricao do video (fala de terceiros) fez `pedeAjudaFinanceira` disparar,
+o que tirou da frente a regra do repasse comentado e levou o caso a IA. Ele escolheu a mensagem do
+momento. Hoje a conta do pedido de dinheiro ignora video e audio encaminhado; o que ela escreve ou fala
+continua contando. Prova: 4 assercoes. **Nao conferido ao vivo.** Pendente: o push da 3.379.
+
+## 2026-11-27 - v3.378.0 - HISTORICO - o pedido junto do momento olha o cadastro
 
 Print dele: **a Isabel** (nome e cidade Pelotas gravados no cadastro, sem etiqueta de cidade, so manda
 links) recebeu a mensagem do momento com o pedido colado no fim ("notei que ainda nao tenho o seu nome
