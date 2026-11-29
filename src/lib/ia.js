@@ -3487,6 +3487,14 @@ export function blocoDoQueJaDissemos(jaDissemos = [], agora) {
   ].join('\n');
 }
 
+/** Tudo o que ela escreveu é o texto genérico do anúncio ("Posso ter mais informações sobre isso?"). */
+export function soPerguntouMaisInformacoes(mensagens = []) {
+  const dela = mensagens.filter((m) => m && m.de !== 'nos' && String(m.texto || '').trim());
+  return dela.length > 0 && dela.every((m) =>
+    /^\s*(?:ol[áa]!?\s*)?(?:posso ter|gostaria de|quero|queria)\s+mais\s+informa[çc][õo]es(?:\s+sobre\s+(?:isso|isto))?\s*[?.!]*\s*$/i
+      .test(String(m.texto || '').replace(/\(texto do AN[ÚU]NCIO[^)]*\)\s*/i, '')));
+}
+
 export function montarContatoRascunho({ mensagens = [], campos = {}, agora, pedirDados = false, cidadeNoTexto = false, soAgradeceOuElogia = false, jaNosConhece = false, anterior = [], perguntaDoMandato = false, candidato = null, provas = [], fase = FASE_PADRAO, orgaos = '', formularios = {}, jaDissemos = [] } = {}) {
   /**
    * **Post político encaminhado** (12/11/2026, a Suely) — ver `post-encaminhado.js`. O texto é de
@@ -3741,6 +3749,16 @@ export function montarContatoRascunho({ mensagens = [], campos = {}, agora, pedi
          * print.
          */
         `ABRA a mensagem com a saudação — a correta agora é "${saudacaoDeAgora(agora)}", e não deduza pelo horário das mensagens.`,
+    /**
+     * **"Posso ter mais informações sobre isso?" tem o texto dele** (29/11/2026, a IVANIZ e a Zoraida:
+     * ele trocou o rascunho duas vezes pela mesma resposta). É o texto pronto do anúncio genérico, sem
+     * dizer o assunto; o modelo abaixo é o que ele mandou.
+     */
+    ...(soPerguntouMaisInformacoes(lista)
+      ? ['ELA SÓ MANDOU O TEXTO DO ANÚNCIO pedindo "mais informações", sem dizer sobre o quê. Responda com este ' +
+         'modelo, que é o dele: "Que bom ter você aqui. Você gostaria de saber mais sobre qual assunto?" ' +
+         '(depois da saudação; o pedido do cadastro vem no fim, como sempre). Não ofereça "posso ajudar, sim".']
+      : []),
     '',
     /**
      * **O ATENDIMENTO ANTERIOR, quando existe** — pedido dele (16/09/2026): *"creio que o fluxo está

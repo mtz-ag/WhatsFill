@@ -753,6 +753,16 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('"Posso ter mais informacoes sobre isso?" tem o modelo dele (IVANIZ e Zoraida, 29/11)');
+{
+  const iaM = await lib('ia.js');
+  check(iaM.soPerguntouMaisInformacoes([{ de: 'contato', texto: 'Olá! Posso ter mais informações sobre isso?' }]) === true, 'reconhece o texto puro');
+  check(iaM.soPerguntouMaisInformacoes([{ de: 'contato', anuncio: true, texto: '(texto do ANÚNCIO Defesa em que ela clicou — escrito pela campanha, não por ela) Olá! Posso ter mais informações sobre isso?' }]) === true, 'reconhece com a marca do anuncio');
+  check(iaM.soPerguntouMaisInformacoes([{ de: 'contato', texto: 'Olá! Posso ter mais informações sobre isso?' }, { de: 'contato', texto: 'Quero saber da vaga de emprego' }]) === false, 'com mais coisa escrita, nao');
+  const bloco = iaM.montarContatoRascunho({ mensagens: [{ de: 'contato', texto: 'Olá! Posso ter mais informações sobre isso?' }], agora: new Date() });
+  check(/Você gostaria de saber mais sobre qual assunto\?/.test(bloco), 'o modelo dele vai no pedido');
+}
+
 grupo('pedido de doacao com "lhe agradeco" nao e cortesia (a Carmelita, 29/11)');
 {
   const tc = await lib('tom-cortesia.js');

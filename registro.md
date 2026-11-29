@@ -1,4 +1,13 @@
-## 2026-11-29 - v3.383.0 - ESTADO DE AGORA - pedido de doacao com "lhe agradeco" nao e cortesia
+## 2026-11-29 - v3.384.0 - ESTADO DE AGORA - "Posso ter mais informacoes sobre isso?" tem o modelo dele
+
+Rodada dos Novos. **A IVANIZ e a Zoraida** mandaram so o texto generico do anuncio ("Ola! Posso ter mais
+informacoes sobre isso?"). Na IVANIZ o rascunho saiu certo; na Zoraida abriu com "Posso ajudar, sim", e
+ele mandou o texto da IVANIZ. Hoje, quando tudo o que ela escreveu e esse texto (`ia.soPerguntouMaisInformacoes`,
+com ou sem a marca do anuncio), o pedido a IA leva o modelo dele: "Que bom ter voce aqui. Voce gostaria
+de saber mais sobre qual assunto?", com o cadastro no fim. Resposta pronta fixa ficou de fora (ele nao
+escolheu). Prova: 4 assercoes. **Nao conferido ao vivo.** Pendente: o push da 3.382 a 3.384.
+
+## 2026-11-29 - v3.383.0 - HISTORICO - pedido de doacao com "lhe agradeco" nao e cortesia
 
 Rodada dos Novos. **A Carmelita** pediu contribuicao por Pix para uma festa de Natal, fechando com "o
 que puder ajudar lhe agradeco"; a IA nao entregou rascunho porque a conferencia de cortesia leu o
