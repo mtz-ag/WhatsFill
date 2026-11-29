@@ -1,4 +1,14 @@
-## 2026-11-29 - v3.384.0 - ESTADO DE AGORA - "Posso ter mais informacoes sobre isso?" tem o modelo dele
+## 2026-11-29 - v3.385.0 - ESTADO DE AGORA - varejo de disparo em massa tambem e oferta comercial
+
+Rodada dos Novos. **O Joabe** (novo) mandou propaganda de loja agricola ("O MELHOR PRECO DO BRASIL!
+Ofertas imperdiveis... ESTOQUE LIMITADO E OFERTAS POR TEMPO LIMITADO"); a IA respondeu "Este canal
+atende assuntos do mandato... Em que posso ajudar?". Ele resolveu sem enviar, como na Berflex. Hoje
+`ofertaDeFornecedor` conta tambem melhor preco, estoque limitado, tempo limitado e ofertas imperdiveis;
+duas marcas continuam obrigatorias. Na rodada: a Claudete recebeu o modelo do "mais informacoes" (ele
+liberou mandar o mesmo aos proximos com so essa frase). Prova: 2 assercoes. **Nao conferido ao vivo.**
+Pendente: o push da 3.382 a 3.385.
+
+## 2026-11-29 - v3.384.0 - HISTORICO - "Posso ter mais informacoes sobre isso?" tem o modelo dele
 
 Rodada dos Novos. **A IVANIZ e a Zoraida** mandaram so o texto generico do anuncio ("Ola! Posso ter mais
 informacoes sobre isso?"). Na IVANIZ o rascunho saiu certo; na Zoraida abriu com "Posso ajudar, sim", e

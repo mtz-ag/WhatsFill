@@ -785,6 +785,9 @@ grupo('oferta de fornecedor conclui sem enviar (a "Licitacao Berflex", 29/11)');
   check(sug.decisaoDoPostEncaminhado({ postEncaminhado: sinal }, { id: 'x', tecla: '6' })?.tecla === '3', 'e a decisao e concluir sem enviar');
   check(pe.ofertaDeFornecedor([{ de: 'contato', texto: 'Vocês podem me ajudar com um orçamento para reformar minha casa em estoque?' }]) === null, 'pedido dela nao e oferta');
   check(pe.ofertaDeFornecedor([{ de: 'contato', texto: 'Comprei um colchão em promoção ontem' }]) === null, 'conversa comum nao e oferta');
+  // O Joabe (29/11): varejo de disparo em massa.
+  check(pe.ofertaDeFornecedor([{ de: 'contato', texto: '🚨🚜 PRODUTOR RURAL, É AGORA! 🔥 A LOJA está com O MELHOR PREÇO DO BRASIL! 💥 Ofertas imperdíveis em GPS! ⚠️ ESTOQUE LIMITADO E OFERTAS POR TEMPO LIMITADO' }])?.tipo === 'comercial', 'varejo de disparo e oferta');
+  check(pe.ofertaDeFornecedor([{ de: 'contato', texto: 'O mercado aqui tem o melhor preço da cidade, mas a fila é grande' }]) === null, 'uma marca so nao basta');
 }
 
 grupo('so o tamanho estourado: corta em tres frases em vez de sair vazio (a Ledy, 27/11)');

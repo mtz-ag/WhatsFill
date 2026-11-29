@@ -74,6 +74,9 @@ const OFERTA_DE_FORNECEDOR = [
   /\bequipe comercial\b/, /\bpronta entrega\b/, /\bem estoque\b/, /\bapos o pagamento\b/, /\borcamento\w*/,
   /\batendemos (?:prefeituras|orgaos|empresas)\b/, /\blicitac\w*/, /\bcnpj\b/, /\bcatalogo\b/, /\bpedido minimo\b/,
   /\bconsulte (?:nossa|nossos|a nossa)\b/,
+  // Varejo de disparo em massa (o Joabe, 29/11/2026: "A AGRIL está com O MELHOR PREÇO DO BRASIL! Ofertas
+  // imperdíveis... ESTOQUE LIMITADO E OFERTAS POR TEMPO LIMITADO").
+  /\bmelhor preco\b/, /\bestoque limitado\b/, /\btempo limitado\b/, /\bofertas? imperdive\w*/,
 ];
 
 export function ofertaDeFornecedor(mensagens = []) {
