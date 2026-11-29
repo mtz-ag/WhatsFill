@@ -22,7 +22,7 @@
 import { contextoCortesia } from './tom-cortesia.js';
 import { ehBoletimDeComentarista } from './repasse-ia.js';
 import { contextoAnexo } from './tom-anexo.js';
-import { contextoPostEncaminhado } from './post-encaminhado.js';
+import { contextoPostEncaminhado, ofertaDeFornecedor } from './post-encaminhado.js';
 
 /**
  * **Post encaminhado** (12/11/2026, a Suely) — ver `post-encaminhado.js`. O texto longo é publicação
@@ -32,7 +32,12 @@ import { contextoPostEncaminhado } from './post-encaminhado.js';
 export function postEncaminhado(entrantes, nossaUltimaAt, nomeDoContato = '') {
   const pendentes = desdeNossaUltima(entrantes, nossaUltimaAt);
   const ctx = contextoPostEncaminhado(pendentes, nomeDoContato);
-  if (!ctx.ativo) return null;
+  if (!ctx.ativo) {
+    // Oferta de fornecedor sem forma de post (a "Licitação Berflex", 29/11/2026): mesmo desfecho do
+    // post comercial — conclui sem enviar.
+    const oferta = ofertaDeFornecedor(pendentes);
+    return oferta ? { ...oferta, motivo: 'mandou oferta comercial de fornecedor — conclui sem enviar' } : null;
+  }
   return {
     tipo: ctx.tipo,
     marcas: ctx.marcas,

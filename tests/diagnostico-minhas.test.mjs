@@ -753,6 +753,21 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('oferta de fornecedor conclui sem enviar (a "Licitacao Berflex", 29/11)');
+{
+  const pe = await lib('post-encaminhado.js');
+  const oferta = [
+    { de: 'contato', texto: 'Inclusive entregamos ontem em Tupanciretã. Pronto atendimento em 12 horas após o pagamento', at: '2026-11-28T14:00:00Z' },
+    { de: 'contato', tipo: 'VIDEO', transcrito: true, texto: 'Atendemos prefeituras, defesa civil e órgãos públicos. 10 mil colchões em estoque para pronta entrega. Consulte nossa equipe comercial.', at: '2026-11-28T22:14:00Z' },
+  ];
+  check(pe.ofertaDeFornecedor(oferta)?.tipo === 'comercial', 'reconhece a oferta');
+  const sinal = cortesia.postEncaminhado(oferta, '2026-11-26T12:00:00Z', 'Licitacao');
+  check(sinal?.tipo === 'comercial', 'o sinal do painel vira comercial');
+  check(sug.decisaoDoPostEncaminhado({ postEncaminhado: sinal }, { id: 'x', tecla: '6' })?.tecla === '3', 'e a decisao e concluir sem enviar');
+  check(pe.ofertaDeFornecedor([{ de: 'contato', texto: 'Vocês podem me ajudar com um orçamento para reformar minha casa em estoque?' }]) === null, 'pedido dela nao e oferta');
+  check(pe.ofertaDeFornecedor([{ de: 'contato', texto: 'Comprei um colchão em promoção ontem' }]) === null, 'conversa comum nao e oferta');
+}
+
 grupo('so o tamanho estourado: corta em tres frases em vez de sair vazio (a Ledy, 27/11)');
 {
   const tc = await lib('tom-cortesia.js');

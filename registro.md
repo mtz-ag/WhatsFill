@@ -1,4 +1,14 @@
-## 2026-11-27 - v3.381.0 - ESTADO DE AGORA - so o tamanho estourado: corta em tres frases
+## 2026-11-29 - v3.382.0 - ESTADO DE AGORA - oferta de fornecedor conclui sem enviar
+
+Rodada dos Novos na 3.381. **Um fornecedor ("Licitacao Berflex")** mandou oferta de colchoes para
+prefeituras e Defesa Civil com Tupancireta de gancho ("consulte nossa equipe comercial", "pronto
+atendimento em 12 horas apos o pagamento"); a IA agradeceu "a iniciativa e o esforco em buscar apoio".
+Ele resolveu sem enviar. O caso comercial ja existia (post comercial -> tecla 3), mas so reconhecia post
+encaminhado com vocabulario de varejo. Hoje `post-encaminhado.ofertaDeFornecedor` (duas marcas fortes
+na rajada, transcricao inclusa; pedido dela nao conta) devolve o mesmo sinal comercial, e o fluxo
+conclui sem enviar. Prova: 5 assercoes. **Nao conferido ao vivo.** Pendente: o push da 3.382.
+
+## 2026-11-27 - v3.381.0 - HISTORICO - so o tamanho estourado: corta em tres frases
 
 Rodada nas Minhas. **A Ledy** (aposentada) perguntou se vai sair bonificacao de Natal; a IA nao
 entregou rascunho porque a reescrita continuou passando de tres frases (conferencia do tom publico/

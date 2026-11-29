@@ -64,6 +64,25 @@ const POLITICO = [
 
 const contar = (lista, t) => lista.filter((re) => re.test(t)).length;
 
+/**
+ * **Oferta de FORNECEDOR** (a "Licitação Berflex", 29/11/2026: colchões para prefeituras e Defesa Civil
+ * com Tupanciretã de gancho — "consulte nossa equipe comercial", "pronto atendimento em 12 horas após o
+ * pagamento"). Não tem a forma de post nem o vocabulário de varejo, então passava como conversa e a IA
+ * agradecia "a iniciativa". Duas marcas FORTES distintas na rajada (texto e transcrição) bastam.
+ */
+const OFERTA_DE_FORNECEDOR = [
+  /\bequipe comercial\b/, /\bpronta entrega\b/, /\bem estoque\b/, /\bapos o pagamento\b/, /\borcamento\w*/,
+  /\batendemos (?:prefeituras|orgaos|empresas)\b/, /\blicitac\w*/, /\bcnpj\b/, /\bcatalogo\b/, /\bpedido minimo\b/,
+  /\bconsulte (?:nossa|nossos|a nossa)\b/,
+];
+
+export function ofertaDeFornecedor(mensagens = []) {
+  const t = normalizar(mensagens.filter((m) => m && m.de !== 'nos').map((m) => String(m.texto || '')).join('\n'));
+  if (!t || PEDIDO_DELA.test(t)) return null;
+  const marcas = OFERTA_DE_FORNECEDOR.filter((re) => re.test(t)).length;
+  return marcas >= 2 ? { tipo: 'comercial', marcas: ['oferta de fornecedor'] } : null;
+}
+
 /** A linha da assinatura, se houver — o nome de quem publicou, para a IA não o citar. */
 export function assinaturaDoPost(texto) {
   for (const linha of String(texto || '').split('\n')) {
