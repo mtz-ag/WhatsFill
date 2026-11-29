@@ -1,4 +1,14 @@
-## 2026-11-29 - v3.382.0 - ESTADO DE AGORA - oferta de fornecedor conclui sem enviar
+## 2026-11-29 - v3.383.0 - ESTADO DE AGORA - pedido de doacao com "lhe agradeco" nao e cortesia
+
+Rodada dos Novos. **A Carmelita** pediu contribuicao por Pix para uma festa de Natal, fechando com "o
+que puder ajudar lhe agradeco"; a IA nao entregou rascunho porque a conferencia de cortesia leu o
+"agradeco" como carinho e exigiu agradecimento. Saiu a minha, aprovada por ele: nega com o motivo ("a
+lei nao permite que um mandato faca doacoes") e deseja sucesso a festa. Hoje `contextoCortesia` conta
+pix, arrecadacao, doacao, contribuicao e "puder ajudar" como pedido. Na rodada: a IVANIZ recebeu o
+rascunho do "posso ter mais informacoes?". Prova: 2 assercoes. **Nao conferido ao vivo.** Pendente: o
+push da 3.382 e 3.383.
+
+## 2026-11-29 - v3.382.0 - HISTORICO - oferta de fornecedor conclui sem enviar
 
 Rodada dos Novos na 3.381. **Um fornecedor ("Licitacao Berflex")** mandou oferta de colchoes para
 prefeituras e Defesa Civil com Tupancireta de gancho ("consulte nossa equipe comercial", "pronto

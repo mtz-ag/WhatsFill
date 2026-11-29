@@ -753,6 +753,15 @@ grupo('cortesia de ontem: mensagem do momento, nao rascunho (o Jose Clodis, 25/1
     'o dia e o da NOSSA ultima fala, nao o da fala dela');
 }
 
+grupo('pedido de doacao com "lhe agradeco" nao e cortesia (a Carmelita, 29/11)');
+{
+  const tc = await lib('tom-cortesia.js');
+  const ctx = tc.contextoCortesia([{ de: 'contato', texto: 'Oi amiga to arrecadando coisas pra festa de natal\nPix 000.000.000-00\nFarinha, ovo, refrigerante. Oque poder ajudar le agradeço' }]);
+  check(!ctx.ativo, 'arrecadacao com pix e pedido, nao cortesia');
+  const so = tc.contextoCortesia([{ de: 'contato', texto: 'Bom dia, obrigada pelo carinho de sempre, Deus abençoe' }]);
+  check(!!so.ativo, 'agradecimento puro continua cortesia');
+}
+
 grupo('oferta de fornecedor conclui sem enviar (a "Licitacao Berflex", 29/11)');
 {
   const pe = await lib('post-encaminhado.js');

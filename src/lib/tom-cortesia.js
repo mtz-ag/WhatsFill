@@ -41,7 +41,7 @@ export function contextoCortesia(mensagens = []) {
   const t = normalizar(texto);
   // Só estas perguntas sociais são retiradas da análise; qualquer outra pergunta vence.
   const conteudo = t.replace(/\b(?:vamos madrugar com os galos)\s*\?/g, '');
-  const demanda = /\?|\b(?:quero|queria|gostaria|qual|quais|por favor|me (?:diga|informe|explique)|pode[m]?|poderia[m]?|preciso|precisamos|peco|solicito|ajud[ae]|envie|mande|explique|informe|resolva|providencie)\b|(?:^|[\n.!])\s*(?:como|onde|quando|por que|quem|quanto)\b/.test(conteudo);
+  const demanda = /\?|\b(?:quero|queria|gostaria|qual|quais|por favor|me (?:diga|informe|explique)|pode[m]?|poderia[m]?|preciso|precisamos|peco|solicito|ajud[ae]|ajudar|envie|mande|explique|informe|resolva|providencie|pix|arrecad\w*|doac\w*|contribu\w*|poder ajudar|puder ajudar)\b|(?:^|[\n.!])\s*(?:como|onde|quando|por que|quem|quanto)\b/.test(conteudo);
   const carinho = /\b(?:abenco\w*|deus|bencaos?|carinho|te desejo|ti deseja|tudo de bom|bom dia|boa tarde|boa noite|obrigad[oa]|agradeco|gratidao)\b/.test(t);
   // Relato concreto não vira cortesia só por começar com bom dia.
   const relato = /\b(?:morreu|morreram|morte|acidente|tragedia|caiu|invadiu|alagou|desabou|sem luz|sem agua)\b/.test(t);
