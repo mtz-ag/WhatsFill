@@ -1,4 +1,17 @@
-## 2026-11-30 - v3.389.0 - ESTADO DE AGORA - Rota do Surf no dossie
+## 2026-11-30 - v3.390.0 - ESTADO DE AGORA - briga dela com terceiros: o rascunho nao toma lado
+
+Rodada das Minhas, retomada na 3.389 depois do push. **A Missao Crista MCVE** (engajado) contou a
+briga do ministerio dele com "opositores" (politicagem, vaidade, soberba) e o rascunho ecoou "sem
+vaidade nem disputa por reconhecimento" — o mandato tomando lado numa briga de terceiros. Ele trocou
+por "Agradeco a confianca em dividir tudo isso comigo. Que este novo ciclo, com Cristo no centro,
+traga sabedoria, forca e portas abertas para o trabalho de voces. Um grande abraco!". A regra 17
+ganhou o paragrafo da BRIGA COM TERCEIROS: agradece, deseja forca, nao repete as criticas. Prova: 1
+assercao (texto do prompt). **Nao conferido ao vivo.**
+
+Na rodada: a mensagem da Kika (Rota do Surf) saiu e foi resolvida; ela agradeceu e a rodada encerrou.
+Pendente: o push da 3.390, e a rodada dos Novos que ficou aberta no Adriano Fleck na aba antiga.
+
+## 2026-11-30 - v3.389.0 - HISTORICO - Rota do Surf no dossie
 
 Rodada das Minhas. **A Kika** pediu para conhecer o projeto Rota do Surf; o dossie so tinha o titulo
 (PL 358/2024), e o rascunho inventou o conteudo e fechou com "nao tenho aqui o texto detalhado". Ele

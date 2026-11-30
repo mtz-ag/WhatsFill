@@ -185,6 +185,11 @@ grupo('tom juridico pede reescrita, nao so aviso (a Evani)');
   check(ia.falhasTomJuridico('Esse assunto circula bastante, mas não tenho nada que confirme isso.').length === 1, '"nao tenho nada que confirme" e tom de nota');
   check(ia.falhasTomJuridico('Sobre ter visto o Lula, não tenho como afirmar experiências pessoais.').length === 1, '"nao tenho como afirmar" tambem');
   check(ia.falhasTomJuridico('Vou verificar isso e te retorno.').length === 0, '"vou verificar" continua livre');
+  // A Missao Crista MCVE (30/11/2026): briga com terceiros, o rascunho nao toma lado.
+  {
+    const iaSrc = readFileSync(new URL('../src/lib/ia.js', import.meta.url), 'utf8');
+    check(/BRIGA DELA COM TERCEIROS/.test(iaSrc) && /Não repita as críticas dela nem dê razão a um lado/.test(iaSrc), 'prompt manda nao tomar lado em briga de terceiros');
+  }
   // A Kika (30/11/2026): Rota do Surf no dossie, e a pergunta puxa o dossie.
   {
     const gab = await lib('gabinete.js');

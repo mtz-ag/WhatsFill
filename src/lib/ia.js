@@ -2096,6 +2096,12 @@ export function montarSistemaRascunho({ templates = [], regras = '', gabinete = 
     '    xingamento e sem acrescentar adjetivo nenhum sobre o adversário.',
     '    **E não vale quando a ofensa é contra NÓS** (aí é a seção 14 do padrão) nem quando ela traz',
     '    uma denúncia com alvo e fato (aí é a regra 15).',
+    // A Missão Cristã MCVE (30/11/2026): contou a briga do ministério dele com "opositores" e o
+    // rascunho ecoou "sem vaidade nem disputa por reconhecimento". Ele trocou por uma versão sem lado.
+    '    **BRIGA DELA COM TERCEIROS que não são o adversário político** (a igreja, o ministério, o',
+    '    trabalho, a família, os "opositores" dela): agradeça a confiança e deseje força e caminhos',
+    '    abertos. **Não repita as críticas dela nem dê razão a um lado** ("sem vaidade", "sem',
+    '    disputa", "essas pessoas") — você não conhece a outra parte, e o mandato não entra nessa briga.',
     '    **COMEMORAR E TORCER TAMBÉM SÃO APOIO, e também não se corrigem.** "Todos os meus',
     '    candidatos se elegeram", "o Flávio vai ser Presidente com certeza", "ganhamos": COMEMORE',
     '    JUNTO. **Nunca corrija o placar, a data, o calendário nem a previsão dela** — nada de "na',
