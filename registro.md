@@ -1,4 +1,25 @@
-## 2026-11-30 - v3.391.0 - ESTADO DE AGORA - "votei em ti" e apoio, e o voto se agradece pelo nome
+## 2026-11-30 - v3.392.0 - ESTADO DE AGORA - Defesa Civil no dossie, e teoria do clima nao tem posicionamento
+
+Rodada das Minhas. **A Conceicao** mandou dois videos (o radar de Alegrete / HAARP) e pediu "o
+posicionamento claro do Capitao sobre esta questao", parabenizando pelo convite para o governo Zucco.
+O rascunho pediu para ela escrever o tema. Ele: primeiro *"pesquise e atualize o dossie"* sobre a
+Defesa Civil, e depois *"nao temos como falar sobre um posicionamento e tambem nao podemos diminuir a
+pessoa; estamos atentos sem confirmar nada"*. Saiu: "Bom dia! Muito obrigado pelos parabens e pela
+confianca. Recebi os videos e estamos atentos a tudo o que envolve a seguranca das pessoas. Um grande
+abraco!".
+
+- **Dossie:** "O que ele ja disse sobre a pasta" (entrevistas de 12/11/2026: preservar vidas,
+  prevencao, radares, diques, desassoreamento, apoio aos municipios, nucleos comunitarios, escola de
+  formacao, bombeiros militares e voluntarios juntos a partir de 7/1 `[CONFERIR]`), como PLANOS, com
+  fontes. Quem pergunta o que ele vai fazer recebe isso; quem so parabeniza continua so com o obrigado.
+- **Prompt:** quando ela pede o posicionamento dele sobre teoria do clima (HAARP, radar, chemtrail),
+  nao ha posicionamento, nao se corrige, agradece e "estamos atentos"; e nao se citam os radares do
+  plano nessa conversa.
+
+Prova: 3 assercoes. **Nao conferido ao vivo.** A rodada ficou PARADA quando ele abriu o video.
+Pendente: o push da 3.390 a 3.392.
+
+## 2026-11-30 - v3.391.0 - HISTORICO - "votei em ti" e apoio, e o voto se agradece pelo nome
 
 Rodada das Minhas. **A Gladis** escreveu "Eu votei em ti Capitao Martim. Quem me falou muito em ti...
 foi a Leticia". O rascunho saiu "Fico muito feliz com suas palavras" — sem agradecer o voto. Ele

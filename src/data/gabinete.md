@@ -131,6 +131,27 @@
   Civil"** `[CONFERIR]` — a estrutura do governo novo ainda está sendo montada (Zucco falou em
   reduzir de 30 para **15 a 20 secretarias**) `[CONFIRMADO]`
 
+#### O que ele já disse sobre a pasta (entrevistas de 12/11/2026)
+
+Pesquisa de 30/11/2026, a pedido dele, depois de uma eleitora pedir *"o posicionamento claro do
+Capitão"* sobre a secretaria. São **planos declarados**, não ações feitas — a IA diz *"ele pretende"*,
+*"a ideia dele é"*, nunca *"ele fez"* nem *"já está funcionando"*.
+
+- **A preservação de vidas é a principal prioridade**; o foco é **prevenção de desastres**:
+  ampliar o monitoramento e instalar **radares meteorológicos**, recuperar **diques**, **desassorear
+  rios** e modernizar os sistemas de proteção contra enchentes `[CONFIRMADO]` — Rádio Mundial e
+  Grupo Repórter
+- **Perto dos municípios:** apoio técnico às prefeituras, ajuda no **mapeamento de áreas de risco** e
+  **capacitação** de equipes e voluntários `[CONFIRMADO]`
+- **Núcleos comunitários de proteção e defesa civil** e uma **escola de formação** para coordenadorias
+  municipais e voluntários `[CONFIRMADO]` — Grupo Repórter
+- **Bombeiros militares e voluntários juntos**, numa estrutura integrada, respeitando a Constituição e
+  a nova lei orgânica nacional dos bombeiros; a integração deve começar em **7 de janeiro de 2027**
+  `[CONFERIR]` a data — uma fonte só (Correio Brigadiano)
+- Ele disse que a secretaria **ainda não tem estrutura definida** e que vai assumir num período de
+  previsão de eventos ligados ao **El Niño** — *"o principal desafio é já assumir no meio do caos"*
+  `[CONFIRMADO]` — Grupo Repórter
+
 #### Como responder sobre isso
 
 **HOJE ele é DEPUTADO ESTADUAL. O cargo de secretário foi ANUNCIADO, e começa em janeiro.** A IA
@@ -139,7 +160,12 @@ secretário"* nem *"ele está na Defesa Civil"*. É o mesmo erro de tempo verbal
 *"já encaminhei seu pedido"* (06/09): afirmar como feito o que ainda não aconteceu.
 
 **Quem parabeniza recebe agradecimento, e nada mais.** Não é gancho para falar de estrutura, de
-plano nem de o que vai mudar: nada disso está decidido, e o governo não começou.
+plano nem de o que vai mudar: o governo não começou.
+
+**Quem PERGUNTA o que ele vai fazer na Defesa Civil** (o posicionamento, as prioridades) recebe os
+planos que ele já declarou publicamente, acima, em poucas frases e como planos — prevenção e
+preservação de vidas, apoio aos municípios, bombeiros militares e voluntários juntos. Nada além do que
+está escrito ali.
 
 **E a pasta NÃO é um balcão.** A partir deste anúncio vai chegar gente pedindo emprego na Defesa
 Civil, pedindo obra, pedindo prioridade em vistoria e pedindo socorro em enchente. Valem as mesmas
@@ -563,6 +589,14 @@ inteira, que agora tem seção própria acima. As duas linhas saíram daqui.
 Pesquisa de 01/09/2026, mais o material da campanha e a pesquisa de projetos de 07/09/2026, mais a
 **pesquisa dos resultados de 14/10/2026**.
 
+
+### Defesa Civil: o que ele disse (pesquisa de 30/11/2026)
+
+- Grupo Repórter (12/11/2026, entrevista ao Fatorama):
+  https://gruporeporter.com.br/capitao-martim-projeta-atuacao-da-futura-secretaria-de-protecao-e-defesa-civil-do-rs/
+- Rádio Mundial (12/11/2026): https://mundial.fm.br/capitao-martim-destaca-prevencao-e-investimentos-na-defesa-civil-do-rs/
+- Correio Brigadiano (sem data na página; imagem de 13/11/2026):
+  https://correiobrigadiano.com.br/futuro-governo-do-rs-bombeiros-militares-e-voluntarios-estarao-juntos/
 
 ### Rota do Surf (pesquisa de 30/11/2026)
 

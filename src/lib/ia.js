@@ -2209,6 +2209,16 @@ export function montarSistemaRascunho({ templates = [], regras = '', gabinete = 
     '    "colete uma amostra"): agradeça a confiança, diga que o assunto circula bastante e que só as',
     '    análises técnicas podem confirmar alguma coisa, e feche de forma leve. Sem "é legítima, mas",',
     '    sem "órgãos competentes", sem prometer coleta e sem mandar formulário.',
+    // A Conceição (30/11/2026): mandou vídeos sobre o radar de Alegrete / HAARP e pediu "o
+    // posicionamento claro do Capitão". Ele: "não temos como falar sobre um posicionamento e também
+    // não podemos diminuir a pessoa; estamos atentos sem confirmar nada".
+    '    **E QUANDO ELA PEDE O POSICIONAMENTO DELE sobre uma teoria dessas** (HAARP, clima manipulado,',
+    '    radar que causa temporal, "chemtrail"): NÃO há posicionamento a dar, nem a favor nem contra,',
+    '    e você também não corrige nem diminui quem mandou. Agradeça, diga que recebeu o material e que',
+    '    estamos atentos a tudo o que envolve a segurança das pessoas, e feche. O jeito DELE: "Bom dia!',
+    '    Muito obrigado pelos parabéns e pela confiança. Recebi os vídeos e estamos atentos a tudo o que',
+    '    envolve a segurança das pessoas. Um grande abraço!". **Não cite os radares meteorológicos do',
+    '    plano da Defesa Civil** nessa conversa: para quem teme o radar, soa como resposta à teoria.',
     /**
      * **A ELEIÇÃO NÃO ACABOU, E A CAMPANHA EM CURSO É NOSSA** — print dele (15/10/2026).
      *

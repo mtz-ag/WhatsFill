@@ -198,6 +198,18 @@ grupo('tom juridico pede reescrita, nao so aviso (a Evani)');
     const iaSrc2 = readFileSync(new URL('../src/lib/ia.js', import.meta.url), 'utf8');
     check(/VOTO DECLARADO/.test(iaSrc2) && /muito obrigado pelo voto/.test(iaSrc2), 'prompt manda agradecer o voto');
   }
+  // A Conceicao (30/11/2026): o posicionamento dele sobre a Defesa Civil esta no dossie, como plano.
+  {
+    const md2 = readFileSync(new URL('../src/data/gabinete.md', import.meta.url), 'utf8');
+    check(/O que ele já disse sobre a pasta/.test(md2) && /radares meteorológicos/.test(md2), 'dossie traz os planos dele para a Defesa Civil');
+    check(/São \*\*planos declarados\*\*/.test(md2), 'e manda dizer que sao planos, nao feitos');
+  }
+  // A Conceicao (30/11/2026): posicionamento sobre teoria do clima nao se da.
+  {
+    const ia3 = await lib('ia.js');
+    const sis = ia3.montarSistemaRascunho({ templates: [], regras: '', gabinete: '' });
+    check(/POSICIONAMENTO DELE sobre uma teoria dessas/.test(sis) && /Não cite os radares meteorológicos/.test(sis), 'prompt: sem posicionamento sobre teoria, sem citar os radares');
+  }
   // A Kika (30/11/2026): Rota do Surf no dossie, e a pergunta puxa o dossie.
   {
     const gab = await lib('gabinete.js');
