@@ -2995,7 +2995,7 @@ export const AGRADECEU_A_DENUNCIA =
  * se PODE dizer com verdade) nem encaminhar para fora.
  */
 const TOM_JURIDICO =
-  /n[ãa]o\s+(tenho|temos|h[áa])\s+nada\s+que\s+(confirme|comprove|ateste)|n[ãa]o\s+(tenho|temos|da|d[áa])\s+(como\s+)?(confirmar|verificar|atestar|comprovar|afirmar)(?!\s+nada\b)|prefiro\s+n[ãa]o\s+(afirmar|comentar|opinar|me\s+manifestar)|n[ãa]o\s+(posso|poderia|vou)\s+(confirmar|afirmar|atestar|comprovar)|sem\s+(como\s+)?confirmar|n[ãa]o\s+(me\s+)?cabe\s+(afirmar|confirmar|opinar)/i;
+  /n[ãa]o\s+(tenho|temos|h[áa])\s+nada\s+que\s+(confirme|comprove|ateste)|n[ãa]o\s+(tenho|temos|da|d[áa])\s+(como\s+)?(confirmar|verificar|atestar|comprovar|afirmar)(?!\s+nada\b)|prefiro\s+n[ãa]o\s+(afirmar|comentar|opinar|me\s+manifestar)|n[ãa]o\s+(posso|poderia|vou)\s+(confirmar|afirmar|atestar|comprovar)|n[ãa]o\s+(consigo|conseguimos)\s+(confirmar|afirmar|atestar|comprovar|verificar)(?!\s+nada\b)|sem\s+(como\s+)?confirmar|n[ãa]o\s+(me\s+)?cabe\s+(afirmar|confirmar|opinar)/i;
 
 /**
  * **O tom jurídico pede REESCRITA, não só aviso** (18/11/2026, a Evani: *"não tenho nada que

@@ -36,7 +36,15 @@ export function postEncaminhado(entrantes, nossaUltimaAt, nomeDoContato = '') {
     // Oferta de fornecedor sem forma de post (a "Licitação Berflex", 29/11/2026): mesmo desfecho do
     // post comercial — conclui sem enviar.
     const oferta = ofertaDeFornecedor(pendentes);
-    return oferta ? { ...oferta, motivo: 'mandou oferta comercial de fornecedor — conclui sem enviar' } : null;
+    if (oferta) return { ...oferta, motivo: 'mandou oferta comercial de fornecedor — conclui sem enviar' };
+    // Fornecedor JÁ identificado na conversa e, agora, só bom-dia (a Berflex nas Minhas, 30/11/2026:
+    // a oferta foi em 26/11 e a IA escreveu "obrigado pelo carinho" ao "Muito Bom Diaaa!!!"). Ele
+    // resolveu sem enviar. Pergunta de verdade continua indo para o fluxo.
+    const antes = (Array.isArray(entrantes) ? entrantes : []).filter((m) => !pendentes.includes(m));
+    if (pendentes.length && ofertaDeFornecedor(antes) && !perguntaPendente(entrantes, nossaUltimaAt)) {
+      return { tipo: 'comercial', marcas: [], motivo: 'fornecedor já identificado na conversa, e agora só cumprimentou — conclui sem enviar' };
+    }
+    return null;
   }
   return {
     tipo: ctx.tipo,
@@ -325,7 +333,23 @@ function semLinks(texto) {
  */
 const INTERROGACAO_COLADA = /(?<=[\p{L}\p{N}])\?(?=[\p{Ll}\p{N}])/gu;
 export function semInterrogacaoColada(texto) {
-  return String(texto || '').replace(INTERROGACAO_COLADA, ' ');
+  return semEnfaseDeCumprimento(String(texto || '').replace(INTERROGACAO_COLADA, ' '));
+}
+
+/**
+ * **"!??" no fim de um bom-dia é ênfase, não pergunta** (o Lauro, 30/11/2026: *"Bom dia e ótima
+ * semana de muito Aché....!??"* virou pergunta pendente; a IA disse que não havia o que responder,
+ * o painel manteve o rascunho por causa do "?" e saiu só "Bom dia!"). Vale só quando a mensagem
+ * ABRE com bom dia / boa tarde / boa noite e não tem palavra de pergunta antes do "!?" — *"Bom dia,
+ * vai ter evento amanhã!?"* e *"Bom dia, tudo bem!?"* continuam perguntas.
+ */
+const PALAVRA_DE_PERGUNTA = /\b(?:qu[eê]|qual|quais|quem|quando|onde|aonde|como|quanto|quanta|quantos|quantas|cad[eê]|porque|por\s?qu[eê]|pq|ser[aá]|tem|t[eê]m|vai|vao|vão|pode|posso|podem|tudo\s+(?:bem|bom|certo)|t[aá]\s+bem|e\s+a[ií])\b/i;
+function semEnfaseDeCumprimento(texto) {
+  const t = String(texto || '');
+  if (!/!\s*\?/.test(t) || !/^\s*(?:ol[áa][\s!,.]*)?(?:bom\s*dia|boa\s*(?:tarde|noite|madrugada))\b/i.test(t)) return t;
+  const antes = t.slice(0, t.search(/!\s*\?/));
+  if (PALAVRA_DE_PERGUNTA.test(antes)) return t;
+  return t.replace(/!\s*\?[?!]*/g, '!');
 }
 
 /**

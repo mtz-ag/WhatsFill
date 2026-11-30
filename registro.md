@@ -1,4 +1,24 @@
-## 2026-11-29 - v3.385.0 - ESTADO DE AGORA - varejo de disparo em massa tambem e oferta comercial
+## 2026-11-30 - v3.386.0 - ESTADO DE AGORA - rodada das Minhas: tres consertos
+
+Tres rascunhos trocados na rodada das Minhas, tres consertos:
+
+- **"Nao consigo confirmar por aqui"** (a Adeli perguntou se ele estava em missao e se havia horario
+  amanha). `TOM_JURIDICO` conhecia "nao posso / nao tenho como" e nao "nao consigo"; agora pede
+  reescrita. "nao consigo confirmar nada" casual continua livre. Ele mandou: "Que bom que voces vem a
+  Porto Alegre! Os horarios da agenda sao marcados pelo formulario...".
+- **"!??" num bom-dia virava pergunta pendente** (o Lauro, engajado: "Bom dia e otima semana...!??").
+  A IA disse que nao havia o que responder, o painel manteve o rascunho pela pergunta e saiu so
+  "Bom dia!". `semInterrogacaoColada` agora tira o "!?" quando a mensagem abre com bom dia/boa tarde e
+  nao tem palavra de pergunta antes. Ele escolheu a tecla 1.
+- **Fornecedor ja identificado recebia "obrigado pelo carinho"** (a Berflex: oferta em 26/11, hoje
+  so bom-dia). `postEncaminhado` agora devolve comercial (conclui sem enviar) quando a oferta esta na
+  conversa anterior e a rajada nao tem pergunta. Ele resolveu sem enviar.
+
+Na rodada: a rodada dos Novos ficou parada no Adriano Fleck (convite de evento) na aba antiga; a
+sessao perdeu aquela aba e abriu outra. Provas: 2 + 2 + 3 assercoes. **Nao conferido ao vivo.**
+Pendente: o push da 3.382 a 3.386, e parar a rodada que ficou aberta na aba antiga.
+
+## 2026-11-29 - v3.385.0 - HISTORICO - varejo de disparo em massa tambem e oferta comercial
 
 Rodada dos Novos. **O Joabe** (novo) mandou propaganda de loja agricola ("O MELHOR PRECO DO BRASIL!
 Ofertas imperdiveis... ESTOQUE LIMITADO E OFERTAS POR TEMPO LIMITADO"); a IA respondeu "Este canal

@@ -185,6 +185,31 @@ grupo('tom juridico pede reescrita, nao so aviso (a Evani)');
   check(ia.falhasTomJuridico('Esse assunto circula bastante, mas não tenho nada que confirme isso.').length === 1, '"nao tenho nada que confirme" e tom de nota');
   check(ia.falhasTomJuridico('Sobre ter visto o Lula, não tenho como afirmar experiências pessoais.').length === 1, '"nao tenho como afirmar" tambem');
   check(ia.falhasTomJuridico('Vou verificar isso e te retorno.').length === 0, '"vou verificar" continua livre');
+  // A Berflex nas Minhas (30/11/2026): fornecedor ja identificado, agora so bom-dia.
+  {
+    const ag = Date.now();
+    const oferta = { de: 'contato', texto: 'Boa tarde! Temos colchões pronta entrega, estoque pronto de 10 mil colchões em nossa fábrica. Atendimento em 12 horas após o pagamento', at: ag - 4 * 86400000 };
+    const nossa = ag - 3 * 86400000;
+    const bom = { de: 'contato', texto: 'Muito Bom Diaaa!!! Uma Excelente Semana!!!', at: ag };
+    const fe = cortesia.postEncaminhado([oferta, bom], nossa);
+    check(fe?.tipo === 'comercial', 'fornecedor ja identificado + bom dia e comercial');
+    check(cortesia.postEncaminhado([oferta, { de: 'contato', texto: 'Vocês têm interesse em comprar colchões?', at: ag }], nossa) === null, 'pergunta do fornecedor nao conclui');
+    check(cortesia.postEncaminhado([{ de: 'contato', texto: 'Comprei um colchão ontem', at: ag - 4 * 86400000 }, bom], nossa) === null, 'sem oferta antes, bom dia nao e comercial');
+  }
+  // O Lauro (30/11/2026): "!??" num bom-dia e enfase, nao pergunta.
+  {
+    const ag = Date.now();
+    const nossa = ag - 86400000;
+    const m = (texto) => [{ de: 'contato', texto, at: ag }];
+    check(cortesia.perguntaPendente(m('Bom dia e ótima semana de muito Aché....!??🙌🏻'), nossa) === false, '"!??" num bom-dia nao e pergunta');
+    check(cortesia.perguntaPendente(m('Bom dia!?'), nossa) === false, '"Bom dia!?" nao e pergunta');
+    check(cortesia.perguntaPendente(m('Bom dia, vai ter evento amanhã!?'), nossa) === true, 'pergunta com "!?" continua pergunta');
+    check(cortesia.perguntaPendente(m('Bom dia, tudo bem!?'), nossa) === true, '"tudo bem!?" continua pergunta');
+    check(cortesia.perguntaPendente(m('Vai ter evento amanhã!?'), nossa) === true, 'sem cumprimento, "!?" continua pergunta');
+  }
+  // A Adeli (30/11/2026): "Sobre a missao em Tupancireta, nao consigo confirmar por aqui."
+  check(ia.falhasTomJuridico('Sobre a missão em Tupanciretã, não consigo confirmar por aqui.').length === 1, '"nao consigo confirmar" e tom de nota');
+  check(ia.falhasTomJuridico('Pois é, esse boato circula por aí, mas não consigo confirmar nada. Um abraço!').length === 0, '"nao consigo confirmar nada" casual passa');
   check(ia.falhasTomJuridico('Esse boato circula bastante por aí. Um abraço!').length === 0, 'a resposta leve passa');
   const cli = readFileSync(new URL('../src/lib/ia-cliente.js', import.meta.url), 'utf8');
   check(/\.\.\.falhasTomJuridico\(texto\)/.test(cli), 'e entra na conferencia que manda reescrever');
