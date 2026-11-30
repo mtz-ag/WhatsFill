@@ -1,4 +1,16 @@
-## 2026-11-30 - v3.386.0 - ESTADO DE AGORA - rodada das Minhas: tres consertos
+## 2026-11-30 - v3.387.0 - ESTADO DE AGORA - audio longo nao prova que ela nao apoiou
+
+Rodada das Minhas. **A Marileide** mandou um texto biblico e um audio debochando do discurso do
+Lula ("vou mandar os videos, tu viu so, capitao?"). O rascunho "Agradeco o apoio e a disposicao de
+compartilhar os videos" foi BARRADO como apoio que ela nao declarou, e a caixa pediu decisao. A trava
+usava `soExpressaApoio`, que so reconhece a mensagem curta que e so apoio; num audio longo transcrito o
+"nao" dele nao e evidencia. Hoje `sugestao.apoioParaATrava` devolve `null` (trava calada) quando a
+rajada tem audio transcrito com mais de 200 caracteres; texto escrito decide como antes (o Paulo
+Cesar). Ele mandou: "Bom dia! Pois e :) Obrigado pela forca e por espalhar os videos. Que Deus siga
+protegendo voces dos temporais!" (tirei o "vi sim" da sugestao que ele escolheu: afirmava o que o
+candidato viu). Prova: 4 assercoes. **Nao conferido ao vivo.** Pendente: o push da 3.382 a 3.387.
+
+## 2026-11-30 - v3.386.0 - HISTORICO - rodada das Minhas: tres consertos
 
 Tres rascunhos trocados na rodada das Minhas, tres consertos:
 

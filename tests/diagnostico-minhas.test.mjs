@@ -185,6 +185,15 @@ grupo('tom juridico pede reescrita, nao so aviso (a Evani)');
   check(ia.falhasTomJuridico('Esse assunto circula bastante, mas não tenho nada que confirme isso.').length === 1, '"nao tenho nada que confirme" e tom de nota');
   check(ia.falhasTomJuridico('Sobre ter visto o Lula, não tenho como afirmar experiências pessoais.').length === 1, '"nao tenho como afirmar" tambem');
   check(ia.falhasTomJuridico('Vou verificar isso e te retorno.').length === 0, '"vou verificar" continua livre');
+  // A Marileide (30/11/2026): audio longo transcrito nao prova que ela NAO apoiou.
+  {
+    const sug = await lib('sugestao.js');
+    const audio = { de: 'contato', transcrito: true, texto: 'O capitão, tu viu aquele que o... '.repeat(10) };
+    check(sug.apoioParaATrava({ soExpressaApoio: null }, [audio]) === null, 'audio longo: trava calada');
+    check(sug.apoioParaATrava({ soExpressaApoio: null }, [{ de: 'contato', texto: 'Olha esse post do senador' }]) === false, 'texto escrito continua decidindo');
+    check(sug.apoioParaATrava({ soExpressaApoio: { motivo: 'x' } }, [audio]) === true, 'apoio declarado vale');
+    check(sug.apoioParaATrava(null, [audio]) === null, 'sem sinais, null');
+  }
   // A Berflex nas Minhas (30/11/2026): fornecedor ja identificado, agora so bom-dia.
   {
     const ag = Date.now();

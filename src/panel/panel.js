@@ -17248,7 +17248,7 @@ const CONTATOS_POR_PAGINA = 200;
          * recebeu *"Obrigado pelo apoio"*). Vem dos sinais já medidos deste contato; sem sinais
          * (rascunho pedido fora da rodada) vai `null`, e a trava fica calada.
          */
-        expressouApoio: state.sinais ? !!state.sinais.soExpressaApoio : null,
+        expressouApoio: sugestaoLib.apoioParaATrava(state.sinais, desdeNossaUltima(state.entrantes, state.nossaUltimaAt)),
         /**
          * **A cidade que ELA acabou de escrever** (05/11/2026, o sergio) — ver
          * `ia.pedidoDeCadastroDoRascunho`. Separada do campo do cadastro de propósito: aqui a

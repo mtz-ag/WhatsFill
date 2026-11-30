@@ -111,6 +111,21 @@ export const pedirDadosNaoCabe = (c) =>
  */
 // SEM INTERESSE também (22/09/2026, a Cleusa): *"casos de sem interesse e de pessoas procurando emprego
 // ou dinheiro não faz sentido perguntar os dados, a pessoa não vai dar"*.
+/**
+ * **Ela declarou apoio? — para a trava do "obrigado pelo apoio"** (a Marileide, 30/11/2026: áudio
+ * debochando do discurso do Lula, "vou mandar os vídeos", e o rascunho "Agradeço o apoio e a
+ * disposição de compartilhar os vídeos" foi barrado como apoio que ela não declarou). `soExpressaApoio`
+ * só reconhece a mensagem curta que é SÓ apoio; num áudio longo transcrito o "não" dele não é
+ * evidência de nada, e a trava fica calada (`null`). Texto escrito continua decidindo como antes (o
+ * Paulo César, 05/11).
+ */
+export function apoioParaATrava(sinais, rajada = []) {
+  if (!sinais) return null;
+  if (sinais.soExpressaApoio) return true;
+  if ((rajada || []).some((m) => m && m.de !== 'nos' && m.transcrito && String(m.texto || '').length > 200)) return null;
+  return false;
+}
+
 export const casoDeNegativa = (c) => !!(c?.pedeAjudaFinanceira || c?.pedeEmprego || c?.semInteresse);
 
 /**
