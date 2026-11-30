@@ -190,6 +190,14 @@ grupo('tom juridico pede reescrita, nao so aviso (a Evani)');
     const iaSrc = readFileSync(new URL('../src/lib/ia.js', import.meta.url), 'utf8');
     check(/BRIGA DELA COM TERCEIROS/.test(iaSrc) && /Não repita as críticas dela nem dê razão a um lado/.test(iaSrc), 'prompt manda nao tomar lado em briga de terceiros');
   }
+  // A Gladis (30/11/2026): "votei em ti" e apoio, e o prompt manda agradecer o voto.
+  {
+    const ag = Date.now();
+    check(!!cortesia.soExpressaApoio([{ de: 'contato', texto: 'Eu votei em ti Capitão Martim', at: ag }], 0), '"votei em ti" e apoio');
+    check(!cortesia.soExpressaApoio([{ de: 'contato', texto: 'Votei no Lula, não em ti', at: ag }], 0), 'voto no adversario nao e apoio');
+    const iaSrc2 = readFileSync(new URL('../src/lib/ia.js', import.meta.url), 'utf8');
+    check(/VOTO DECLARADO/.test(iaSrc2) && /muito obrigado pelo voto/.test(iaSrc2), 'prompt manda agradecer o voto');
+  }
   // A Kika (30/11/2026): Rota do Surf no dossie, e a pergunta puxa o dossie.
   {
     const gab = await lib('gabinete.js');

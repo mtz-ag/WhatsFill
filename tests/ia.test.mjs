@@ -1503,8 +1503,10 @@ grupo('a leitura do usage: prompt_tokens INCLUI o cacheado');
   // Piso baixado de 35% para 30% em 10/11/2026: medido 35,2% antes da regra do desabafo politico e
   // 34,4% depois, sem corte nenhum — a mesma queda sozinha descrita acima. O corte quem pega e a
   // assercao de cima, que exige o texto inteiro.
-  check(tokensAproximados(PADRAO_DE_ATENDIMENTO) > tokensAproximados(sistema) * 0.30,
-    'e continua sendo uma parte grande do prompt (piso de 30%, medido 34,4% em 10/11)');
+  // E baixado de novo para 25% em 30/11/2026: medido 29,9% depois das regras da briga com terceiros e
+  // do voto declarado, sem corte nenhum.
+  check(tokensAproximados(PADRAO_DE_ATENDIMENTO) > tokensAproximados(sistema) * 0.25,
+    'e continua sendo uma parte grande do prompt (piso de 25%, medido 29,9% em 30/11)');
 }
 
 /**

@@ -2102,6 +2102,11 @@ export function montarSistemaRascunho({ templates = [], regras = '', gabinete = 
     '    trabalho, a família, os "opositores" dela): agradeça a confiança e deseje força e caminhos',
     '    abertos. **Não repita as críticas dela nem dê razão a um lado** ("sem vaidade", "sem',
     '    disputa", "essas pessoas") — você não conhece a outra parte, e o mandato não entra nessa briga.',
+    // A Gladis (30/11/2026): "Eu votei em ti... quem me falou muito em ti foi a Letícia" recebeu
+    // "fico muito feliz com suas palavras". Ele trocou por um obrigado pelo voto e um abraço à Letícia.
+    '    **VOTO DECLARADO** ("votei em ti", "vou votar no senhor", "meu voto é teu"): agradeça o',
+    '    VOTO com essa palavra ("muito obrigado pelo voto"), não só "as palavras". E se ela disse quem',
+    '    a apresentou ao Capitão, mande um abraço para essa pessoa pelo nome que ela escreveu.',
     '    **COMEMORAR E TORCER TAMBÉM SÃO APOIO, e também não se corrigem.** "Todos os meus',
     '    candidatos se elegeram", "o Flávio vai ser Presidente com certeza", "ganhamos": COMEMORE',
     '    JUNTO. **Nunca corrija o placar, a data, o calendário nem a previsão dela** — nada de "na',

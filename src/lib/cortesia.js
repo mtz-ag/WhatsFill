@@ -1605,7 +1605,7 @@ const EXPRESSOES_DE_APOIO = [
    *
    * **Para quem conta é a colinha** (`NOS_OS_DA_COLINHA`, regra dele de 10/09).
    */
-  new RegExp(String.raw`(^|[^\p{L}])vot\w*\s+((no|na|em|pro|pra|para)\s+${NOS_OS_DA_COLINHA}|(neste|nesse|nele|nela|neles|nelas|voc[eê]s?)(\s|$|!|,|\.))`, 'iu'),
+  new RegExp(String.raw`(^|[^\p{L}])vot\w*\s+((no|na|em|pro|pra|para)\s+${NOS_OS_DA_COLINHA}|(neste|nesse|nele|nela|neles|nelas|voc[eê]s?)(\s|$|!|,|\.)|(em|pra|para)\s+ti(\s|$|!|,|\.))`, 'iu'),
   /** "meu voto" sozinho é apoio; "meu voto é do Lula" não. */
   new RegExp(String.raw`(^|[^\p{L}])(meu|nosso|meus|nossos)\s+votos?(?!\s+(é\s+|e\s+|vai\s+(ser\s+)?|ser[aá]\s+|est[aá]\s+)?(do|da|dos|pro|pra|no|na|para|em)\s+(?!${NOS_OS_DA_COLINHA}))(\s|$|!|,|\.)`, 'iu'),
   /(^|[^\p{L}])(vot(o|a|ar|am|em|amos)|somos|sou|[eé])\s*(no\s+)?22(\s|$|!|,|\.)/iu,
