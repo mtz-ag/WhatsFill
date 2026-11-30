@@ -1,4 +1,19 @@
-## 2026-11-30 - v3.392.0 - ESTADO DE AGORA - Defesa Civil no dossie, e teoria do clima nao tem posicionamento
+## 2026-11-30 - v3.393.0 - ESTADO DE AGORA - quem se diz de esquerda nao "apoiou", mesmo em audio
+
+Rodada das Minhas (3.392 no ar depois do push). **A Missao Crista MCVE** mandou um audio de 4 min:
+lembra de ter encontrado o Capitao, "sou mais a esquerda", critica a direita no meio ambiente, mas "vou
+orar pra que tu faca bem"; a esposa com problema na coluna. O rascunho agradeceu "a lealdade e o
+apoio". Ele mandou: "Agradeco de coracao pelas palavras e pelas oracoes. Cuidar do meio ambiente e
+prevenir desastres andam juntos, sim. Desejo melhoras e alivio para sua esposa. Que Deus abencoe
+voces!".
+
+**O defeito era meu, da 3.387:** a trava do "obrigado pelo apoio" ficava calada em todo audio longo.
+Hoje `apoioParaATrava` devolve `false` (trava armada) quando a fala dela diz "sou (mais) de/a
+esquerda" ou "nao vou te/lhe apoiar"; "nao apoio o Lula" continua sem armar. Prova: 2 assercoes.
+Na rodada: a Conceicao respondeu "Abraco capitao. Otima semana." **Nao conferido ao vivo.**
+Pendente: o push da 3.393.
+
+## 2026-11-30 - v3.392.0 - HISTORICO - Defesa Civil no dossie, e teoria do clima nao tem posicionamento
 
 Rodada das Minhas. **A Conceicao** mandou dois videos (o radar de Alegrete / HAARP) e pediu "o
 posicionamento claro do Capitao sobre esta questao", parabenizando pelo convite para o governo Zucco.

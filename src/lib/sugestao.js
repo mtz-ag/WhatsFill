@@ -122,6 +122,10 @@ export const pedirDadosNaoCabe = (c) =>
 export function apoioParaATrava(sinais, rajada = []) {
   if (!sinais) return null;
   if (sinais.soExpressaApoio) return true;
+  // Mas quem se declara do outro lado não apoiou, áudio ou não (a Missão Cristã MCVE, 30/11/2026: áudio
+  // de 4 min com "eu sou mais à esquerda", e o rascunho agradeceu "a lealdade e o apoio").
+  const dela = (rajada || []).filter((m) => m && m.de !== 'nos').map((m) => String(m.texto || '')).join(' ');
+  if (/(^|[^\p{L}])sou\s+(mais\s+)?(de\s+|da\s+|à\s+|a\s+)?esquerd|(^|[^\p{L}])n[ãa]o\s+(vou\s+)?(te|lhe|vos)\s+apoi/iu.test(dela)) return false;
   if ((rajada || []).some((m) => m && m.de !== 'nos' && m.transcrito && String(m.texto || '').length > 200)) return null;
   return false;
 }

@@ -235,6 +235,10 @@ grupo('tom juridico pede reescrita, nao so aviso (a Evani)');
     check(sug.apoioParaATrava({ soExpressaApoio: null }, [{ de: 'contato', texto: 'Olha esse post do senador' }]) === false, 'texto escrito continua decidindo');
     check(sug.apoioParaATrava({ soExpressaApoio: { motivo: 'x' } }, [audio]) === true, 'apoio declarado vale');
     check(sug.apoioParaATrava(null, [audio]) === null, 'sem sinais, null');
+    // A Missao Crista MCVE (30/11/2026): audio longo de quem se diz de esquerda volta a acionar a trava.
+    const esquerda = { de: 'contato', transcrito: true, texto: 'Quero dizer pra ti que eu sou mais à esquerda, '.repeat(6) };
+    check(sug.apoioParaATrava({ soExpressaApoio: null }, [esquerda]) === false, 'quem se diz de esquerda nao apoiou');
+    check(sug.apoioParaATrava({ soExpressaApoio: null }, [{ de: 'contato', transcrito: true, texto: 'não apoio o Lula de jeito nenhum. '.repeat(8) }]) === null, '"nao apoio o Lula" nao arma a trava');
   }
   // A Berflex nas Minhas (30/11/2026): fornecedor ja identificado, agora so bom-dia.
   {
