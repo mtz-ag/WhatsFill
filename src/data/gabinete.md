@@ -452,6 +452,24 @@ está em dúvida é o número ou o ano.
   93/2026 (FuelTech & Chimarrão no calendário oficial); PL 94/2026 (Paleta Atlântida no calendário
   oficial); PL 45/2025 (Rótula Aristilda Antonieta Rechia, em Santa Maria)
 
+**Rota do Surf (PL 358/2024) — este foi APROVADO na Assembleia** (pesquisa de 30/11/2026, a pedido
+dele, depois de uma eleitora pedir para conhecer o projeto):
+
+- Autor: Capitão Martim, apresentado em 2024 `[CONFIRMADO]`
+- O que faz: institui a **Rota do Surf** no litoral do RS. Objetivos escritos no texto: incentivar o
+  surf e outros esportes aquáticos, estimular o turismo e a economia local, promover o desenvolvimento
+  sustentável das regiões litorâneas e valorizar as belezas naturais e a preservação ambiental das
+  praias. Autoriza o Executivo a firmar parcerias com instituições públicas e privadas para implantar a
+  rota `[CONFIRMADO]`
+- Praias: Cassino, Cidreira, Imbé, Tramandaí, Atlântida, Capão da Canoa, Arroio do Sal e Torres; emenda
+  do deputado Luciano Silveira (relator na CCJ: Guilherme Pasin) incluiu Atlântida Sul (Osório), Santa
+  Rita de Cássia (Terra de Areia), Hermenegildo (Santa Vitória do Palmar) e Balneário Pinhal
+  `[CONFIRMADO]`. A imprensa fala em 12 municípios — `[CONFERIR]` a conta
+- Tramitação: aprovado por unanimidade na Comissão de Economia, Desenvolvimento Sustentável e Turismo
+  em 04/11/2026, em caráter conclusivo; segue para **sanção do governador** `[CONFIRMADO]`. Se já foi
+  sancionado (e virou lei com número) `[CONFERIR]` — até lá diga *"aprovado na Assembleia, aguardando
+  a sanção"*, nunca *"é lei"*
+
 ### Atuação e posições públicas (menções na imprensa)
 
 - Criou a **Frente Parlamentar de Proteção e Defesa Civil** na Assembleia — citada como referência pela
@@ -545,6 +563,15 @@ inteira, que agora tem seção própria acima. As duas linhas saíram daqui.
 Pesquisa de 01/09/2026, mais o material da campanha e a pesquisa de projetos de 07/09/2026, mais a
 **pesquisa dos resultados de 14/10/2026**.
 
+
+### Rota do Surf (pesquisa de 30/11/2026)
+
+- Jornal do Comércio (Comissão de Economia aprova, 04/11/2026):
+  https://www.jornaldocomercio.com/jornal-cidades/2026/11/1269302-comissao-de-economia-da-assembleia-aprova-criacao-da-rota-do-surf.html
+- Jornal do Comércio (investimentos no litoral):
+  https://www.jornaldocomercio.com/jornal-cidades/2026/11/1270295-rota-do-surf-deve-atrair-investimentos-em-turismo-no-litoral.html
+- A Folha Torres: https://afolhatorres.com.br/assembleia-legislativa-aprova-lei-que-institui-a-rota-do-surf-no-rs/
+- Jovem Pan Litoral: https://jplitoral.com.br/projeto-rota-do-surf-incentivo-ao-esporte-turismo-e-sustentabilidade/
 
 ### Secretariado do governo Zucco (pesquisa de 29/10/2026)
 

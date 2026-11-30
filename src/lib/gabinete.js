@@ -195,6 +195,8 @@ const GATILHOS = [
    * frequência, e quem pergunta da posse do governo escreve "governo", "secretário" ou um nome.
    */
   /\bsecretar|\bdefesa civil\b|\bnomead|\bnomeac|\bsuplente\b/,
+  // Rota do Surf (30/11/2026): "me fala da rota do surf" não puxava o dossiê, que tem o projeto.
+  /\bsurf/,
   /**
    * **O que o mandato FEZ** — o dossiê ganhou emendas por cidade, leis e projetos (material do mandato,
    * 10/09/2026). Sem gatilho, *"tem alguma emenda pra minha cidade?"* não puxaria nada, e a IA

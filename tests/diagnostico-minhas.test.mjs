@@ -185,6 +185,14 @@ grupo('tom juridico pede reescrita, nao so aviso (a Evani)');
   check(ia.falhasTomJuridico('Esse assunto circula bastante, mas não tenho nada que confirme isso.').length === 1, '"nao tenho nada que confirme" e tom de nota');
   check(ia.falhasTomJuridico('Sobre ter visto o Lula, não tenho como afirmar experiências pessoais.').length === 1, '"nao tenho como afirmar" tambem');
   check(ia.falhasTomJuridico('Vou verificar isso e te retorno.').length === 0, '"vou verificar" continua livre');
+  // A Kika (30/11/2026): Rota do Surf no dossie, e a pergunta puxa o dossie.
+  {
+    const gab = await lib('gabinete.js');
+    check(gab.precisaDoDossie(['me fala da rota do surf']), '"rota do surf" puxa o dossie');
+    const md = readFileSync(new URL('../src/data/gabinete.md', import.meta.url), 'utf8');
+    check(/Rota do Surf \(PL 358\/2024\)[\s\S]{0,400}APROVADO na Assembleia/.test(md), 'dossie traz a aprovacao da Rota do Surf');
+    check(/sanção do governador/.test(md) && /nunca \*"é lei"\*/.test(md), 'dossie nao deixa dizer que ja e lei');
+  }
   // A Iolanda (30/11/2026): contou uma queda, sem pedido de cidade no fim.
   {
     const sug = await lib('sugestao.js');

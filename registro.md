@@ -1,4 +1,19 @@
-## 2026-11-30 - v3.388.0 - ESTADO DE AGORA - quem contou um problema de saude nao recebe o pedido de cidade
+## 2026-11-30 - v3.389.0 - ESTADO DE AGORA - Rota do Surf no dossie
+
+Rodada das Minhas. **A Kika** pediu para conhecer o projeto Rota do Surf; o dossie so tinha o titulo
+(PL 358/2024), e o rascunho inventou o conteudo e fechou com "nao tenho aqui o texto detalhado". Ele
+pediu: *"pesquise e atualize o dossie sobre a rota do surf"*. Entrou no dossie: autor, objetivos do
+texto, praias (com a emenda), aprovacao por unanimidade na Comissao de Economia em 04/11/2026 em
+carater conclusivo, e que segue para sancao — com a ordem de nunca dizer "e lei" ate a sancao. Fontes
+no fim do arquivo. E `surf` entrou nos gatilhos (*"me fala da rota do surf"* nao puxava o dossie).
+Prova: 3 assercoes.
+
+**A mensagem da Kika NAO saiu:** ele aprovou o texto, e a aba foi recarregada antes do envio; a rodada
+parou. Na rodada antes disso: Adeli, Lauro, Berflex, Marileide e Iolanda tratados, e ~30 mensagens do
+momento automaticas. **Nao conferido ao vivo.** Pendente: o push da 3.382 a 3.389, a Kika, e a rodada
+dos Novos que ficou aberta no Adriano Fleck na aba antiga.
+
+## 2026-11-30 - v3.388.0 - HISTORICO - quem contou um problema de saude nao recebe o pedido de cidade
 
 Rodada das Minhas. **A Iolanda** contou em audio que "tive uma queda aqui dentro do quarto, mas fui
 muito bem atendida", e o rascunho (bom) fechou pedindo a cidade. Ele mandou so o primeiro paragrafo.
