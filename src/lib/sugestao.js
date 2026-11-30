@@ -206,7 +206,10 @@ export function momentoDeNovoNaoCabe(c) {
  * Desabafo entra pelo mesmo motivo: formulário no fim de um acolhimento soa como máquina.
  */
 export const rascunhoSemCadastro = (c) =>
-  casoDeNegativa(c) || !!c?.denunciaOuCorrente || !!c?.desabafoPessoal || !!c?.reacaoDeTristeza || !!c?.cortesiaParaRascunho || !!c?.postEncaminhado || !!c?.respostaAoFormulario;
+  casoDeNegativa(c) || !!c?.denunciaOuCorrente || !!c?.desabafoPessoal || !!c?.reacaoDeTristeza || !!c?.cortesiaParaRascunho || !!c?.postEncaminhado || !!c?.respostaAoFormulario ||
+  // Saúde (a Iolanda, 30/11/2026: contou uma queda no quarto e o rascunho fechou pedindo a cidade; ele
+  // tirou o pedido). Formulário no fim de quem contou um problema de saúde soa como máquina.
+  !!c?.saudeNaRajada;
 
 /**
  * **A ABSTENÇÃO DA IA NÃO VIRA A MENSAGEM DO DIA EM AGRADECIMENTO, ELOGIO OU REAÇÃO**

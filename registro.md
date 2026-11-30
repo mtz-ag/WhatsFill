@@ -1,4 +1,13 @@
-## 2026-11-30 - v3.387.0 - ESTADO DE AGORA - audio longo nao prova que ela nao apoiou
+## 2026-11-30 - v3.388.0 - ESTADO DE AGORA - quem contou um problema de saude nao recebe o pedido de cidade
+
+Rodada das Minhas. **A Iolanda** contou em audio que "tive uma queda aqui dentro do quarto, mas fui
+muito bem atendida", e o rascunho (bom) fechou pedindo a cidade. Ele mandou so o primeiro paragrafo.
+Duas pecas: `falouDeSaude` nao conhecia queda ("tive/levei/sofri uma queda/tombo", "me machuquei",
+"quebrei o braco...") e `sugestao.rascunhoSemCadastro` agora cala o formulario com `saudeNaRajada`.
+"A queda do governo" continua fora. Prova: 5 assercoes. **Nao conferido ao vivo.** Pendente: o push
+da 3.382 a 3.388.
+
+## 2026-11-30 - v3.387.0 - HISTORICO - audio longo nao prova que ela nao apoiou
 
 Rodada das Minhas. **A Marileide** mandou um texto biblico e um audio debochando do discurso do
 Lula ("vou mandar os videos, tu viu so, capitao?"). O rascunho "Agradeco o apoio e a disposicao de

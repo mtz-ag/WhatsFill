@@ -185,6 +185,15 @@ grupo('tom juridico pede reescrita, nao so aviso (a Evani)');
   check(ia.falhasTomJuridico('Esse assunto circula bastante, mas não tenho nada que confirme isso.').length === 1, '"nao tenho nada que confirme" e tom de nota');
   check(ia.falhasTomJuridico('Sobre ter visto o Lula, não tenho como afirmar experiências pessoais.').length === 1, '"nao tenho como afirmar" tambem');
   check(ia.falhasTomJuridico('Vou verificar isso e te retorno.').length === 0, '"vou verificar" continua livre');
+  // A Iolanda (30/11/2026): contou uma queda, sem pedido de cidade no fim.
+  {
+    const sug = await lib('sugestao.js');
+    check(sug.rascunhoSemCadastro({ saudeNaRajada: true }) === true, 'saude cala o formulario do rascunho');
+    check(sug.rascunhoSemCadastro({}) === false, 'sem saude, o formulario continua');
+    check(!!cortesia.falouDeSaude('Hoje eu tive uma queda aqui dentro do quarto, mas fui muito bem atendida'), 'queda e saude');
+    check(!!cortesia.falouDeSaude('Levei um tombo e me machuquei'), 'tombo e saude');
+    check(!cortesia.falouDeSaude('A queda do governo vai chegar'), 'queda do governo nao e saude');
+  }
   // A Marileide (30/11/2026): audio longo transcrito nao prova que ela NAO apoiou.
   {
     const sug = await lib('sugestao.js');

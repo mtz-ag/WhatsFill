@@ -3641,6 +3641,9 @@ const SAUDE_DELA = [
   /(^|[^\p{L}])(estou|est[oô]|t[oô])\s+(precisando|necessitando)\s+[^.!?]{0,20}?(rem[ée]dio|medica[çc][ãa]o|tratamento|cirurgia|consulta|exame|m[ée]dico)/iu,
   /(^|[^\p{L}])(meu|minha)\s+(problema\s+de\s+sa[úu]de|doen[çc]a|c[âa]ncer|diabet|press[ãa]o|cora[çc][ãa]o|coluna|rim|perna|vis[ãa]o)/iu,
   /(^|[^\p{L}])(sou|estou)\s+(cadeirante|acamad[ao]|paciente)/iu,
+  // Queda e machucado (a Iolanda, 30/11/2026: "tive uma queda aqui dentro do quarto"). Em primeira pessoa.
+  /(^|[^\p{L}])(tive|levei|sofri)\s+(uma\s+|um\s+)?(queda|tombo)([^\p{L}]|$)/iu,
+  /(^|[^\p{L}])(me\s+machuquei|quebrei\s+(o|a|meu|minha)\s+(braco|perna|pe|costela|bacia|femur|joelho|punho|mao|ombro|quadril))([^\p{L}]|$)/iu,
   /**
    * **Termo clínico que não aparece em fala política** (22/09/2026): *"a diabete dele está muito alta,
    * às vezes vai 500"* não tinha possessivo em primeira pessoa e passava batido. Diabete, glicose,
