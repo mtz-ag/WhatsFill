@@ -4952,6 +4952,19 @@ function umaMensagemRecusa(msg, opcoes = {}) {
  * Sem hora na nossa mensagem, considera todas as dela: é o caso do histórico antigo, e supor que
  * nada veio depois seria pior — ela teria respondido e ninguém veria.
  */
+/**
+ * **Ela escreveu depois do nosso pedido de dados?** (o Cleber, 02/12/2026: respondeu o formulário em
+ * 9/11 e recebeu o pedido de novo junto da mensagem do momento). O painel carrega só as últimas 50
+ * mensagens, e com 133 na conversa o pedido e a resposta dele ficaram fora; a memória sabia que
+ * pedimos, mas `respostasApos` não achava o pedido e dizia "não respondeu". **Pedido mais antigo que
+ * a janela significa que TUDO o que está na janela veio depois dele.** Texto de verdade conta;
+ * figura, emoji, link e aviso da plataforma não (o caso de 04/09).
+ */
+export function escreveuDepoisDoPedido(entrantes, nossas, reconhecer, { pedidoAntesDaJanela = false } = {}) {
+  const lista = pedidoAntesDaJanela ? (entrantes || []) : (respostasApos(entrantes, nossas, reconhecer) || []);
+  return lista.some((m) => String(m?.texto || '').trim() && !m?.sistema && !ehSoReacao(m));
+}
+
 export function respostasApos(entrantes, nossas, reconhecer) {
   const nossa = [...(nossas || [])].reverse().find((m) => reconhecer(String(m?.texto || '')));
   if (!nossa) return null;

@@ -185,6 +185,16 @@ grupo('tom juridico pede reescrita, nao so aviso (a Evani)');
   check(ia.falhasTomJuridico('Esse assunto circula bastante, mas não tenho nada que confirme isso.').length === 1, '"nao tenho nada que confirme" e tom de nota');
   check(ia.falhasTomJuridico('Sobre ter visto o Lula, não tenho como afirmar experiências pessoais.').length === 1, '"nao tenho como afirmar" tambem');
   check(ia.falhasTomJuridico('Vou verificar isso e te retorno.').length === 0, '"vou verificar" continua livre');
+  // O Cleber (02/12/2026): pedido e resposta fora das 50 mensagens carregadas.
+  {
+    const tpl = await lib('templates.js');
+    const ent = [{ de: 'contato', texto: 'Olá boa tarde', at: '2026-11-29T16:51:00Z', tipo: 'TEXT' }, { de: 'contato', texto: 'https://exemplo.com/x', at: '2026-11-29T17:00:00Z', tipo: 'TEXT' }];
+    const nossas = [{ texto: 'Olá! Bom dia! Que esta segunda seja boa.', at: '2026-11-30T13:34:00Z' }];
+    check(cortesia.escreveuDepoisDoPedido(ent, nossas, tpl.ehPedidoDeDados) === false, 'sem o pedido na janela e sem a marca, nao sabe');
+    check(cortesia.escreveuDepoisDoPedido(ent, nossas, tpl.ehPedidoDeDados, { pedidoAntesDaJanela: true }) === true, 'pedido antes da janela: o que esta nela veio depois');
+    check(cortesia.escreveuDepoisDoPedido([ent[1]], nossas, tpl.ehPedidoDeDados, { pedidoAntesDaJanela: true }) === false, 'so link nao e resposta');
+    check(/pedidoAntesDaJanela: jaPediramDados && !nossosPedidos\.length/.test(painel), 'o painel passa a marca');
+  }
   // A Missao Crista MCVE (30/11/2026): briga com terceiros, o rascunho nao toma lado.
   {
     const iaSrc = readFileSync(new URL('../src/lib/ia.js', import.meta.url), 'utf8');

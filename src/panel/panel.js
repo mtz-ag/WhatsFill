@@ -37,6 +37,7 @@ import { extract, rebaixarParaPalpite, semAsLegendas } from '../lib/extract.js';
 const ehLegendaDeMidia = (m) =>
   !!String(m?.texto || '').trim() && !m?.transcrito && !!m?.tipo && !['TEXT', 'CHAT'].includes(String(m.tipo).toUpperCase());
 import { soCortesia, cortesiaParaRascunho, linkComOpiniao, postEncaminhado, respostaAoFormulario, falaPessoalDela } from '../lib/cortesia.js';
+import { escreveuDepoisDoPedido as escreveuDepoisDoPedidoLib } from '../lib/cortesia.js';
 import { sugerirAcao } from '../lib/sugestao.js';
 import * as sugestaoLib from '../lib/sugestao.js';
 import * as arvoreLib from '../lib/arvore.js';
@@ -11083,8 +11084,9 @@ export function createPanel({ mode = 'window', initialWidth = 380, onResize, onT
        * A conferência exige TEXTO de verdade: figura e emoji soltos não contam como resposta, que é
        * o que preserva o caso de 04/09.
        */
-      const escreveuDepoisDoPedido = (respostasApos(state.entrantes, state.nossas, templatesLib.ehPedidoDeDados) || [])
-        .some((m) => String(m?.texto || '').trim() && !m?.sistema && !ehSoReacao(m));
+      // Pedido só na memória (fora das 50 mensagens carregadas): tudo na janela veio depois dele.
+      const escreveuDepoisDoPedido = escreveuDepoisDoPedidoLib(state.entrantes, state.nossas, templatesLib.ehPedidoDeDados,
+        { pedidoAntesDaJanela: jaPediramDados && !nossosPedidos.length });
 
       /**
        * **O CADASTRO também responde** (a Isabel, 27/11/2026: nome e Pelotas gravados, sem etiqueta de

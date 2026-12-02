@@ -1,4 +1,22 @@
-## 2026-11-30 - v3.393.0 - ESTADO DE AGORA - quem se diz de esquerda nao "apoiou", mesmo em audio
+## 2026-12-02 - v3.394.0 - ESTADO DE AGORA - o pedido de dados fora das 50 mensagens carregadas
+
+Print dele: **o Cleber** respondeu o formulario em 9/11 ("<nome> ,cidade Sapucaia do Sul") e, em
+02/12, recebeu a mensagem do momento COM o pedido de nome e cidade de novo — *"ja estava
+preenchido"*. Medido no banco: 133 mensagens na conversa, o pedido e a resposta sao a 78a e a 79a, e o
+painel carrega so as **ultimas 50** (`api.getConversation`, `pageSize = 50`). A memoria do painel
+(`memoriaLib.pedimosDados`) sabia que ja pedimos, entao `jaPediramDados` era verdade; mas
+`respostasApos` nao achava o pedido na janela e `escreveuDepoisDoPedido` dava falso, e o nome do
+cadastro ("Cleber / Amor" com emoji) nao serve — `faltaCadastro` verdadeiro.
+
+Hoje `cortesia.escreveuDepoisDoPedido` recebe `pedidoAntesDaJanela` (pedido na memoria e nenhum na
+janela): ai tudo o que esta na janela veio depois do pedido, e texto de verdade conta como resposta
+(link e figura continuam nao contando — o caso de 04/09 e a Isabel). Prova: 4 assercoes.
+
+**Nao mexi na janela de 50.** Subir para 200 nao custa requisicao (a mesma chamada, resposta maior) e
+deixaria o parser ver respostas antigas, mas muda o que todas as regras leem — decisao dele.
+**Nao conferido ao vivo.** Pendente: o push da 3.393 e 3.394.
+
+## 2026-11-30 - v3.393.0 - HISTORICO - quem se diz de esquerda nao "apoiou", mesmo em audio
 
 Rodada das Minhas (3.392 no ar depois do push). **A Missao Crista MCVE** mandou um audio de 4 min:
 lembra de ter encontrado o Capitao, "sou mais a esquerda", critica a direita no meio ambiente, mas "vou
