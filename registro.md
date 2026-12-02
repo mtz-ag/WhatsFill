@@ -1,4 +1,16 @@
-## 2026-12-02 - v3.394.0 - ESTADO DE AGORA - o pedido de dados fora das 50 mensagens carregadas
+## 2026-12-02 - v3.395.0 - ESTADO DE AGORA - o "Nome desta conversa" conta como nome
+
+Continuacao do Cleber. A plataforma tem dois nomes: o **"Nome desta conversa"** (o nome completo dele,
+que ele corrige a mao) e o **"Nome"** do cadastro ("Cleber / Amor" com emoji). Ele:
+*"temos duas abas de nome; a que arrumei e a que deve ser contada"*. O painel so olhava o do cadastro.
+
+Hoje o nome da conversa (`session.contactDisplayName`) conta em dois lugares, sempre passando por
+`nomeDoCadastroServe` (apelido com emoji continua nao servindo): no `nomeConhecido` que decide o
+pedido junto da mensagem do momento, e no `Nome` que vai para o rascunho da IA quando o do cadastro
+nao serve. Prova: 3 assercoes. **Nao conferido ao vivo.** Pendente: o push da 3.393 a 3.395, e a
+decisao sobre subir a janela de 50 mensagens.
+
+## 2026-12-02 - v3.394.0 - HISTORICO - o pedido de dados fora das 50 mensagens carregadas
 
 Print dele: **o Cleber** respondeu o formulario em 9/11 ("<nome> ,cidade Sapucaia do Sul") e, em
 02/12, recebeu a mensagem do momento COM o pedido de nome e cidade de novo — *"ja estava

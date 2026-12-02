@@ -11096,7 +11096,10 @@ export function createPanel({ mode = 'window', initialWidth = 380, onResize, onT
        */
       const cidadeConhecida = temEtiquetaDeCidade || state.grafiaDaCidade?.confianca === 'exata' ||
         !!(state.cidadeInformada?.value && state.cidadeInformada.confidence !== 'nao-reconhecida');
-      const nomeConhecido = !!state.nomeInformado || iaLib.nomeDoCadastroServe(state.contact?.name || '');
+      // O "Nome desta conversa" também conta (o Cleber, 02/12/2026: é o campo que ele corrige à mão;
+      // o do cadastro dizia "Cleber / Amor" com emoji).
+      const nomeConhecido = !!state.nomeInformado || iaLib.nomeDoCadastroServe(state.contact?.name || '') ||
+        iaLib.nomeDoCadastroServe(state.session?.contactDisplayName || '');
       const faltaCadastro =
         jaPediramDados &&
         !temEtiquetaDeCidade &&
@@ -17113,6 +17116,13 @@ const CONTATOS_POR_PAGINA = 200;
       nomeContato: state.contact?.name || '',
       tituloConversa: state.session?.contactDisplayName || '',
     });
+    // O nome da conversa é o que ele corrige à mão (o Cleber, 02/12/2026): vale quando o do cadastro não serve.
+    {
+      const daConversa = String(state.session?.contactDisplayName || '').trim();
+      if (!iaLib.nomeDoCadastroServe(camposCadastroRascunho.Nome) && iaLib.nomeDoCadastroServe(daConversa)) {
+        camposCadastroRascunho.Nome = daConversa;
+      }
+    }
     const delaToda = mensagensParaIA();
     if (!delaToda.length) return { ok: false, enviado: false, motivo: 'o contato não escreveu nada' };
     // Dossie e orgaos leem so o texto dela. O mesmo prazo, senao o pedido antigo volta no rascunho.

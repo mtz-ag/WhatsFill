@@ -194,6 +194,10 @@ grupo('tom juridico pede reescrita, nao so aviso (a Evani)');
     check(cortesia.escreveuDepoisDoPedido(ent, nossas, tpl.ehPedidoDeDados, { pedidoAntesDaJanela: true }) === true, 'pedido antes da janela: o que esta nela veio depois');
     check(cortesia.escreveuDepoisDoPedido([ent[1]], nossas, tpl.ehPedidoDeDados, { pedidoAntesDaJanela: true }) === false, 'so link nao e resposta');
     check(/pedidoAntesDaJanela: jaPediramDados && !nossosPedidos\.length/.test(painel), 'o painel passa a marca');
+    const iaN = await lib('ia.js');
+    check(iaN.nomeDoCadastroServe('Fulano Ficticio da Silva') && !iaN.nomeDoCadastroServe('Fulano / Amor ❤️'), 'nome de conversa corrigido serve; apelido com emoji nao');
+    check(/iaLib\.nomeDoCadastroServe\(state\.session\?\.contactDisplayName/.test(painel), 'o nome da conversa conta para o cadastro');
+    check(/camposCadastroRascunho\.Nome = daConversa/.test(painel), 'e vai para o rascunho quando o do cadastro nao serve');
   }
   // A Missao Crista MCVE (30/11/2026): briga com terceiros, o rascunho nao toma lado.
   {
